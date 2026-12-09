@@ -12,7 +12,7 @@
 | Elemento | Na referência | No JP | Por quê |
 |---|---|---|---|
 | Cor | card azul petróleo | azul-marinho + dourado; vídeo quente | paleta oficial |
-| Fonte | serifa itálica | Montserrat (opção Lora itálica na palavra-chave [CONFIRMAR]) | regra de fonte |
+| Fonte | serifa itálica | Montserrat + Lora itálica só na palavra-chave | assinatura do estilo, sem perder a legibilidade |
 | Prints | telas de software | fotos reais do JP (arquivo, empresa, família só se autorizado) ou B-roll dos cenários dele | JP pesa para história, não tela |
 | Cenário | poltrona clássica | sofá, carro, escritório, academia | cenários do JP |
 | Música | trilha discreta | fala limpa; trilha épica lenta só no fim sem fala | regra |

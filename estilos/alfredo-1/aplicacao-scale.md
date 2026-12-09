@@ -50,3 +50,7 @@
 - Filtro numérico do público (faturamento mínimo?) e se a visita é gratuita.
 - Número de vagas e prazo, se for usar urgência.
 - Logo da Scale em alta para a marca d'água das telas cheias.
+
+## Decisões do Breno (09/12/2026)
+- Números, "de graça" e urgência (vagas, prazo) da referência **só entram quando a Scale tiver um número e uma oferta reais** para o lugar. Sem isso, a frase sai do vídeo.
+- O Breno sempre informa o perfil de destino (Scale ou JP) junto com o vídeo.

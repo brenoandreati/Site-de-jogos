@@ -26,7 +26,7 @@ Perfil de destino (Scale ou JP) não informado → pergunte antes de editar.
 2. Gancho: número real com contador (0 → número em 1,2 s, dourado) + promessa, nos 3 primeiros s.
 3. Cards: um por ideia; texto troca a cada meia frase, o print fica. Scale: print real de IA/planilha. JP: foto real ou B-roll em janela.
 4. Zoom: punch-in de 108% por corte na frase de preço/benefício.
-5. Legenda no rosto: linha pequena + 1 palavra grande (Montserrat 900; Lora itálica só se o Breno aprovar), fora do rosto.
+5. Legenda no rosto: linha pequena + 1 palavra grande (Lora itálica 600 na palavra grande, Montserrat no resto; decidido pelo Breno), fora do rosto.
 6. Virada: saturação 0 a partir da frase-virada até o fim da fala.
 7. Som: fala limpa; trilha épica lenta só na cartela final sem fala.
 8. CTA: cartela final azul-marinho com o CTA único do perfil. Sem tela preta vazia.
