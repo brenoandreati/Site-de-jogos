@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Audio, OffthreadVideo, staticFile, useCurrentFrame, interpolate, Easing} from 'remotion';
 const FPS = 30;
 const NAVY = '#03081B', OURO = '#E0B84F';
-type Txt = {t: number; peq?: string; gde?: string; gdeT?: number; peq2?: string; cont?: {n: number; suf: string; t0: number}};
+type Txt = {t: number; peq?: string; gde?: string; gdeT?: number; peq2?: string; cont?: {n: number; suf: string; t0: number; ano?: boolean}};
 export type Bloco = {de: number; ate: number; tipo: 'rosto' | 'card' | 'tabela' | 'final'; pb?: boolean; zoom?: boolean; icone?: string;
   txt?: Txt[]; titulo?: string; lista?: [number, string][]; cols?: [number, string][]};
 export type TalisProps = {dur: number; video: string; blocos: Bloco[]};
@@ -14,13 +14,23 @@ const ICO: Record<string, string> = {
   moeda: 'M12 3a9 9 0 100 18 9 9 0 000-18zM15 9c0-1.1-1.3-2-3-2s-3 .9-3 2 1.3 2 3 2 3 .9 3 2-1.3 2-3 2-3-.9-3-2M12 5.5v13',
   porta: 'M6 21V4h10v17M16 7l3 1v13M12 12h.01M3 21h18',
   calc: 'M6 3h12v18H6zM8 6h8v3H8zM9 13h.01M12 13h.01M15 13h.01M9 17h.01M12 17h.01M15 17h.01',
+  halter: 'M3 10v4M6 8v8M18 8v8M21 10v4M6 12h12',
+  gota: 'M12 3c3 4.5 6 7.8 6 11a6 6 0 01-12 0c0-3.2 3-6.5 6-11z',
+  hamburguer: 'M4 11a8 5 0 0116 0zM4 14h16M5 17h14a2 2 0 01-2 3H7a2 2 0 01-2-3z',
+  coracao: 'M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z',
+  livro: 'M12 6C10 4.5 7 4 3 4v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14',
+  alvo: 'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7a5 5 0 100 10 5 5 0 000-10zM12 11a1 1 0 100 2 1 1 0 000-2z',
+  papel: 'M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h5',
+  presente: 'M4 10h16v4H4zM5 14h14v7H5zM12 10v11M12 10c-2-4-6-4-6-1 0 1 1 1 6 1zM12 10c2-4 6-4 6-1 0 1-1 1-6 1z',
+  calendario: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5',
+  msg: 'M4 5h16v11H9l-5 4z',
 };
 const Pal: React.FC<{s: string; t0: number; t: number; style: React.CSSProperties}> = ({s, t0, t, style}) => (
   <div style={style}>{s.split(' ').map((w, i) => { const a = ent(t, t0 + i * 0.07, 0.22); return <span key={i} style={{display: 'inline-block', opacity: a, filter: `blur(${(1 - a) * 8}px)`, transform: `translateY(${(1 - a) * 18}px)`, marginRight: '0.24em'}}>{w}</span>; })}</div>
 );
 const Cont: React.FC<{c: NonNullable<Txt['cont']>; t: number; style: React.CSSProperties}> = ({c, t, style}) => {
   const k = interpolate(t, [c.t0, c.t0 + 1.0], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
-  return <div style={{...style, opacity: ent(t, c.t0 - 0.1, 0.15), filter: `blur(${k < 1 ? 2 : 0}px)`}}>{Math.round(c.n * k).toLocaleString('pt-BR')}{c.suf}</div>;
+  return <div style={{...style, opacity: ent(t, c.t0 - 0.1, 0.15), filter: `blur(${k < 1 ? 2 : 0}px)`}}>{c.ano ? Math.round(2000 + (c.n - 2000) * k) : Math.round(c.n * k).toLocaleString('pt-BR')}{c.suf}</div>;
 };
 const atual = (txt: Txt[] | undefined, t: number) => { let x: Txt | undefined; for (const y of txt || []) if (t >= y.t - 0.05) x = y; return x; };
 const Fundo: React.FC<{icone?: string; k: number}> = ({icone, k}) => (
