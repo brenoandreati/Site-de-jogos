@@ -23,7 +23,7 @@ Perfil de destino (Scale ou JP) não informado → pergunte antes de editar.
 
 ## Passo a passo com a decupagem
 1. Corte a fala emendada (respiro ≤ 0,15 s, só dentro do silêncio). Planos de 2 a 3,5 s alternando rosto e card.
-2. Gancho: número real com contador (0 → número em 1,2 s, dourado) + promessa, nos 3 primeiros s.
+2. Gancho: **sempre abre com o rosto do JP falando** (legenda no rosto), nunca com card/motion. O card (com contador, se houver número real) entra só depois da primeira frase. (Decisão do Breno, 09/12/2026.)
 3. Cards: um por ideia; texto troca a cada meia frase, o print fica. Scale: print real de IA/planilha. JP: foto real ou B-roll em janela.
 4. Zoom: punch-in de 108% por corte na frase de preço/benefício.
 5. Legenda no rosto: linha pequena + 1 palavra grande (Lora itálica 600 na palavra grande, Montserrat no resto; decidido pelo Breno), fora do rosto.

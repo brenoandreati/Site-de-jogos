@@ -50,3 +50,7 @@
 ## Decisões do Breno (09/12/2026)
 - Números, "de graça" e urgência (vagas, prazo) da referência **só entram quando a Scale tiver um número e uma oferta reais** para o lugar. Sem isso, a frase sai do vídeo.
 - O Breno sempre informa o perfil de destino (Scale ou JP) junto com o vídeo.
+
+
+## Decisão do Breno (09/12/2026): abertura
+O vídeo sempre começa com o rosto do JP falando, com a legenda no rosto. O motion (card azul-marinho, contador) entra só depois da primeira frase. Nunca abrir direto no card.

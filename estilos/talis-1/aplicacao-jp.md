@@ -31,3 +31,7 @@
 
 ## A confirmar
 - Quais números e fotos da história podem aparecer (só os que estão no bruto).
+
+
+## Decisão do Breno (09/12/2026): abertura
+O vídeo sempre começa com o rosto do JP falando, com a legenda no rosto. O motion (card azul-marinho, contador) entra só depois da primeira frase. Nunca abrir direto no card.
