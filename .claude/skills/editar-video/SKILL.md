@@ -26,7 +26,7 @@ description: O editor da Scale Educação e do JP Andrade. Pega um vídeo decupa
    | # | entra–sai no bruto | tempo no final | o que aparece | o que se ouve | texto na tela | corte/efeito |
 3. **Coloração**: temperatura, contraste, saturação, pele e fundo, com valores de referência.
 4. **Tipografia**: fonte, tamanho relativo, cor, posição, tempo de cada texto.
-5. **Áudio**: fala, música sugerida no padrão Scale (onde entra e sai), SFX só com função.
+5. **Áudio**: fala, música sugerida no padrão Scale (onde entra e sai), SFX só com função. Os sons de efeito saem de `estilos/sfx-texto/catalogo.md` (qual usar, pico e volume; no máximo 2 ou 3 por vídeo).
 6. **Capa**: frame sugerido + texto de até 6 palavras no template azul-marinho e dourado.
 7. **Legenda pronta**: sem travessão, CTA único, 3 a 5 hashtags.
 8. **Checklist de exportação**: 9:16, 1080 x 1920, 30 fps, áudio nivelado, legenda sem erro, CTA conferido, sem dado inventado.
@@ -45,6 +45,10 @@ description: O editor da Scale Educação e do JP Andrade. Pega um vídeo decupa
 - [ ] Checklist da assinatura do estilo cumprido (do jeito adaptado)?
 
 ## 4. Render (quando os arquivos estiverem disponíveis)
+- **Nunca altere os arquivos brutos:** trabalhe sempre numa cópia, no scratchpad.
+- Antes do render completo, mostre 3 ou 4 quadros de teste (gancho, um card, o CTA) e espere o OK.
+- Formato padrão: MP4 H.264 + áudio AAC, nome claro (`<perfil>-<tema>-<aaaammdd>.mp4`).
+- Ajuste pedido em linguagem simples ("legenda maior", "começa mais rápido"): refaça só aquela parte, sem mexer no resto.
 - Monte com ffmpeg (ou gere o passo a passo para CapCut/Premiere se o Breno edita lá).
 - Confira o render com `ferramentas/destrinchar_video.py` e compare com os frames-chave do estilo e com o padrão Scale.
 - Entregue o arquivo com `SendUserFile`, sempre junto do plano de edição.
