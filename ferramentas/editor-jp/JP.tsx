@@ -1,0 +1,147 @@
+import React from 'react';
+import {AbsoluteFill, Audio, OffthreadVideo, Sequence, staticFile, useCurrentFrame, interpolate, Easing} from 'remotion';
+const FPS = 30;
+const NAVY = '#16294A', OURO = '#E0B84F', OFF = '#F4F1EA';
+// regras-de-qualidade.md: entrada ease-out (rápida, freia), blur só durante o movimento
+const easeOut = Easing.bezier(0.16, 1, 0.3, 1);
+const ent = (t: number, a: number, d = 0.3) => interpolate(t, [a, a + d], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: easeOut});
+
+type Linha = {t: number; s: string; k: 'peq' | 'enf' | 'fim' | 'gde'};
+export type Bloco = {de: number; ate: number; tipo: 'edit' | 'pilula' | 'tela' | 'grande'; linhas: Linha[]; icone?: string};
+export type JPProps = {
+  dur: number; video: string; words: [number, number, string][];
+  planos: [number, number][]; // [início, zoom]
+  origem: string; faixa?: [number, number]; // área do vídeo 16:9 dentro do 9:16 (y0, y1)
+  blocos: Bloco[]; seguir?: number; seguirY?: number; legY: number; editY: number; sfx?: [number, string, number][];
+};
+
+const Palavra: React.FC<{s: string; t0: number; t: number; style: React.CSSProperties; barra?: boolean}> = ({s, t0, t, style, barra}) => {
+  const a = ent(t, t0, 0.32);
+  const b = barra ? interpolate(t, [t0 - 0.16, t0 - 0.08, t0, t0 + 0.06], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 0;
+  return (
+    <span style={{position: 'relative', display: 'inline-block', marginRight: '0.26em', font: style.font}}>
+      {b > 0 && <span style={{position: 'absolute', inset: '8% -2%', background: OURO, transformOrigin: 'left', transform: `scaleX(${b})`}} />}
+      <span style={{...style, display: 'inline-block', opacity: a, filter: `blur(${(1 - a) * 10}px)`, transform: `translateY(${(1 - a) * 22}px)`}}>{s}</span>
+    </span>
+  );
+};
+const Frase: React.FC<{s: string; t0: number; t: number; style: React.CSSProperties; barra?: boolean; passo?: number}> = ({s, t0, t, style, barra, passo = 0.09}) => (
+  <div>{s.split(' ').map((w, i) => <Palavra key={i} s={w} t0={t0 + i * passo} t={t} style={style} barra={barra} />)}</div>
+);
+const EST: Record<Linha['k'], React.CSSProperties> = {
+  peq: {font: '500 46px/1.25 Montserrat', color: '#fff'},
+  enf: {font: 'italic 600 92px/1.08 Lora', color: '#fff'},
+  fim: {font: '800 96px/1.05 Montserrat', color: OURO, textTransform: 'uppercase'},
+  gde: {font: '900 112px/1.0 Montserrat', color: OURO, textTransform: 'uppercase'},
+};
+const sombra = '0 4px 26px rgba(0,0,0,0.7), 0 0 3px rgba(0,0,0,0.5)';
+
+const BlocoView: React.FC<{b: Bloco; t: number; editY: number; legY: number}> = ({b, t, editY, legY}) => {
+  const sai = interpolate(t, [b.ate - 0.25, b.ate], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.cubic)});
+  const vis = b.linhas.filter((l) => t >= l.t - 0.2);
+  const ultimo = (k: Linha['k']) => vis.filter((l) => l.k === k);
+  if (b.tipo === 'tela') {
+    const k = ent(t, b.de, 0.35);
+    return (
+      <AbsoluteFill style={{background: NAVY, opacity: Math.min(k, sai), justifyContent: 'center', padding: '0 90px', filter: `blur(${(1 - Math.min(k, sai)) * 12}px)`}}>
+        <AbsoluteFill style={{background: 'repeating-linear-gradient(135deg, rgba(255,255,255,0.04) 0 2px, transparent 2px 46px)'}} />
+        <div style={{position: 'relative', textAlign: 'left'}}>
+          {vis.map((l, i) => <Frase key={i} s={l.s} t0={l.t} t={t} style={{...EST[l.k], ...(l.k === 'peq' ? {font: '600 56px/1.25 Montserrat', textTransform: 'uppercase'} : {}), ...(l.k === 'gde' ? {fontSize: 150} : {})}} barra={l.k !== 'peq'} />)}
+        </div>
+      </AbsoluteFill>
+    );
+  }
+  if (b.tipo === 'pilula') {
+    const k = ent(t, b.de, 0.4);
+    const txt = vis.map((l) => l.s).join(' ');
+    return (
+      <div style={{position: 'absolute', left: 70, right: 70, top: legY - 40, display: 'flex', justifyContent: 'center', opacity: Math.min(k, sai), transform: `translateY(${(1 - k) * 40}px) scale(${0.94 + 0.06 * k})`, transformOrigin: '50% 100%', filter: `blur(${(1 - k) * 8}px)`}}>
+        <div style={{display: 'flex', alignItems: 'center', gap: 26, padding: '26px 38px', borderRadius: 44, background: 'rgba(22,41,74,0.55)', backdropFilter: 'blur(22px)', border: '1.5px solid rgba(255,255,255,0.22)', boxShadow: '0 20px 60px rgba(0,0,0,0.35)', maxWidth: 900}}>
+          <div style={{width: 76, height: 76, flex: 'none', borderRadius: 20, background: OURO, display: 'flex', alignItems: 'center', justifyContent: 'center', font: '900 44px Montserrat', color: NAVY}}>!</div>
+          <div style={{font: '600 44px/1.25 Montserrat', color: '#fff'}}>
+            {vis.map((l, i) => <Frase key={i} s={l.s} t0={l.t} t={t} style={{font: 'inherit', color: l.k === 'fim' ? OURO : '#fff', fontWeight: l.k === 'fim' ? 800 : 600}} />)}
+          </div>
+        </div>
+        {txt ? null : null}
+      </div>
+    );
+  }
+  if (b.tipo === 'grande') {
+    return (
+      <div style={{position: 'absolute', left: 70, right: 70, top: legY - 120, textAlign: 'center', opacity: sai, textShadow: sombra}}>
+        {ultimo('peq').slice(-1).map((l) => <Frase key={l.t} s={l.s} t0={l.t} t={t} style={{font: '600 50px/1.2 Montserrat', color: '#fff'}} />)}
+        {ultimo('gde').slice(-1).map((l) => <Frase key={l.t} s={l.s} t0={l.t} t={t} style={EST.gde} />)}
+      </div>
+    );
+  }
+  // edit: bloco editorial à esquerda (horizontal-reflexao-1)
+  return (
+    <div style={{position: 'absolute', left: 80, right: 120, top: editY, opacity: sai, filter: `blur(${(1 - sai) * 14}px)`, textShadow: sombra}}>
+      {vis.map((l, i) => <Frase key={i} s={l.s} t0={l.t} t={t} style={EST[l.k]} barra={l.k !== 'peq'} />)}
+    </div>
+  );
+};
+
+const Legenda: React.FC<{p: JPProps; t: number}> = ({p, t}) => {
+  if (p.blocos.some((b) => t >= b.de && t < b.ate) || (p.seguir !== undefined && t >= p.seguir)) return null;
+  // grupos de até 5 palavras, quebrando em pontuação ou pausa
+  const g: [number, number, string][][] = [];
+  let cur: [number, number, string][] = [];
+  const palavrao = /^(porra|caralho|cagada|merda|puta)/i;
+  p.words.forEach((w, i) => {
+    if (palavrao.test(w[2])) return;
+    cur.push(w);
+    const nx = p.words[i + 1];
+    if (cur.length >= 5 || /[.,?!]$/.test(w[2]) || !nx || nx[0] - w[1] > 0.3) { g.push(cur); cur = []; }
+  });
+  const grp = g.find((x, i) => t >= x[0][0] - 0.05 && t < (g[i + 1] ? g[i + 1][0][0] - 0.05 : x[x.length - 1][1] + 0.4));
+  if (!grp) return null;
+  return (
+    <div style={{position: 'absolute', left: 80, right: 80, top: p.legY, textAlign: 'center', textShadow: sombra}}>
+      {grp.map((w, i) => t >= w[0] - 0.05 && <Palavra key={i} s={w[2].toLowerCase().replace(/[.,!?]$/, '')} t0={w[0] - 0.05} t={t} style={{font: '600 50px/1.25 Montserrat', color: '#fff'}} />)}
+    </div>
+  );
+};
+
+const Seguir: React.FC<{t0: number; t: number; y: number}> = ({t0, t, y}) => {
+  const k = ent(t, t0, 0.45);
+  const clique = t >= t0 + 0.9;
+  const cx = interpolate(t, [t0 + 0.2, t0 + 0.85], [380, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: easeOut});
+  const press = interpolate(t, [t0 + 0.85, t0 + 0.92, t0 + 1.05], [1, 0.94, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  return (
+    <div style={{position: 'absolute', left: 0, right: 0, top: y, display: 'flex', justifyContent: 'center', opacity: k, transform: `translateY(${(1 - k) * 50}px)`, filter: `blur(${(1 - k) * 8}px)`}}>
+      <div style={{position: 'relative', transform: `scale(${press})`, display: 'flex', alignItems: 'center', gap: 22, padding: '22px 44px 22px 24px', borderRadius: 60, background: NAVY, border: `3px solid ${clique ? OURO : 'rgba(255,255,255,0.25)'}`, boxShadow: '0 20px 60px rgba(0,0,0,0.4)'}}>
+        <div style={{width: 72, height: 72, borderRadius: 36, background: OURO, color: NAVY, font: '900 34px Montserrat', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>JP</div>
+        <div style={{font: '600 40px Montserrat', color: '#fff'}}>@jp.andradesilva</div>
+        <div style={{marginLeft: 10, padding: '12px 30px', borderRadius: 30, background: clique ? 'transparent' : OURO, border: `2px solid ${OURO}`, font: '800 36px Montserrat', color: clique ? OURO : NAVY}}>{clique ? 'Seguindo' : 'Seguir'}</div>
+        <svg width={64} height={64} viewBox="0 0 24 24" style={{position: 'absolute', right: 20 - cx, bottom: -40, transform: `scale(${press})`}}><path d="M5 3l14 8-6 1.5L10 19z" fill="#fff" stroke={NAVY} strokeWidth={1.2} strokeLinejoin="round" /></svg>
+      </div>
+    </div>
+  );
+};
+
+export const JP: React.FC<JPProps> = (p) => {
+  const t = useCurrentFrame() / FPS;
+  let z = 1;
+  for (const [a, zz] of p.planos) if (t >= a) z = zz;
+  const fontes = [500, 600, 800, 900].map((w) => `@font-face{font-family:Montserrat;font-weight:${w};src:url(${staticFile(`fonts/montserrat-latin-${w === 500 ? 600 : w}-normal.woff2`)})}`).join('') + `@font-face{font-family:Lora;font-weight:600;font-style:italic;src:url(${staticFile('fonts/lora-latin-600-italic.woff2')})}`;
+  const fx = p.faixa;
+  return (
+    <AbsoluteFill style={{background: NAVY}}>
+      <style>{fontes}</style>
+      <AbsoluteFill style={{transform: `scale(${z})`, transformOrigin: p.origem, filter: 'saturate(1.04) sepia(0.04) contrast(1.03)'}}>
+        <OffthreadVideo src={staticFile(p.video)} />
+      </AbsoluteFill>
+      {!fx && <div style={{position: 'absolute', left: 0, right: 0, top: 980, bottom: 0, background: 'linear-gradient(180deg, rgba(22,41,74,0) 0%, rgba(22,41,74,0.55) 45%, rgba(22,41,74,0.7) 100%)'}} />}
+      {!fx && <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 760, background: 'linear-gradient(0deg, rgba(22,41,74,0) 0%, rgba(22,41,74,0.5) 70%, rgba(22,41,74,0.6) 100%)'}} />}
+      {fx && <>
+        <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: fx[0], background: NAVY}} />
+        <div style={{position: 'absolute', left: 0, right: 0, top: fx[1], bottom: 0, background: NAVY}} />
+      </>}
+      {p.blocos.filter((b) => t >= b.de && t < b.ate).map((b) => <BlocoView key={b.de} b={b} t={t} editY={p.editY} legY={p.legY} />)}
+      <Legenda p={p} t={t} />
+      {p.seguir !== undefined && t >= p.seguir && <Seguir t0={p.seguir} t={t} y={p.seguirY ?? p.legY - 200} />}
+      {(p.sfx || []).map(([at, f, v], i) => <Sequence key={i} from={Math.max(0, Math.round(at * FPS))}><Audio src={staticFile(`sfx/${f}.wav`)} volume={v} /></Sequence>)}
+    </AbsoluteFill>
+  );
+};
