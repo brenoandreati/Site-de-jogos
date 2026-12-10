@@ -5,6 +5,12 @@
 | `estilo-alfredo-1` | Reel de oferta do Alfredo (enviado em 09/12/2026) | Take único com pílulas de notificação de vidro, 2 telas azul-marinho cheias com o número e palavra grande em dourado | Anúncio da Scale Visita o Seu Negócio, convite para turma | Convite do JP em primeira pessoa |
 | `estilo-talis-1` | Reel de oferta do Talis (enviado em 09/12/2026) | Rosto alternando com cards azul-marinho com print de tela, contador de número, bloco "não é X" e virada em P&B | IA NA PRÁTICA / tutorial com tela, "não é aula, é implementação" | História com virada (antes x hoje) com número real |
 | `estilo-horizontal-reflexao-1` | Reel horizontal no carro sobre IA e preguiça (enviado em 10/12/2026) | **Padrão para vídeo na horizontal**: legenda pequena palavra a palavra + bloco editorial à esquerda nas frases-chave, jump cut por frase, botão Seguir no CTA | Reflexão de método com o JP professor (sofá/escritório) | **Todo vídeo do JP na horizontal**: carro, reflexão, mentalidade |
+| `estilo-gabe-tela-dividida-1` | Reel do @gabeberaldo "4 coisas que fazem o meu Claude editar melhor" (enviado em 10/12/2026) | Vertical com tela dividida (demo em cima, rosto embaixo), legenda com palavra ativa, CTA de seguir no meio em tipografia cheia | **Tutorial/lista com tela de IA ou planilha** (melhor uso) | Lista ou processo do JP com print real |
+
+## Regras gerais
+
+- `regras-de-qualidade.md`: área de segurança (topo 220, base 450, laterais 35 px em 1080x1920), curva de movimento, motion blur, ancoragem. Vale para todos os estilos.
+- `biblioteca-animacoes.md`: só animação aprovada; nova vai como teste.
 
 ## Sons de efeito
 

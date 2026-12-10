@@ -8,6 +8,7 @@ description: O editor da Scale Educação e do JP Andrade. Pega um vídeo decupa
 **Princípio:** a referência manda no ritmo e na estrutura. A Scale manda na cor, no tom, no texto e no final.
 
 ## 0. Leia sempre
+- `estilos/regras-de-qualidade.md`: área de segurança, curva de movimento, motion blur, ancoragem, brand book e biblioteca de animações aprovadas. Vale para todo vídeo.
 - `clientes/scale-jp/agente-edicao.md` (fonte oficial; seções 3, 4, 6 e 7 são obrigatórias)
 - `clientes/<scale|jp>/perfil-edicao.md`
 - `estilos/<nome>/estilo.md` + `estilos/<nome>/aplicacao-<cliente>.md` (a receita do cliente manda sobre o estilo cru)

@@ -1,0 +1,19 @@
+# gabe-tela-dividida-1 → JP (@jp.andradesilva)
+
+Serve bem para: lista ("3 coisas que..."), JP mostrando processo, ferramenta, rotina, bastidor com print. Primeira pessoa.
+
+## Mantém
+- Tela dividida: painel em cima (print real, foto, gráfico simples) + JP embaixo.
+- Gancho numerado montando o título.
+- Legenda pequena com palavra ativa destacada.
+
+## Adapta
+- Laranja → dourado #E0B84F; painel off-white #F4F1EA ou azul-marinho #16294A; textos Montserrat 800.
+- CTA do meio: tela azul-marinho com tipografia cinética, palavra-chave em caixa dourada. CTA = o único do perfil [CONFIRMAR texto].
+- Demos animadas: só o que for real do JP (print, número dito na fala). Nada inventado.
+
+## Não entra
+- Laranja e branco puro (fora da paleta). Motion blur forte no texto de saída (lê como efeito; usar 0,15 s leve).
+
+## Receita
+corte só nas pausas · troca de camada a cada 3–8 s · legenda Montserrat 700 ~3% da altura, ativa em dourado · tela dividida 50/50 · CTA no meio 6–10 s + final · fala limpa · SFX no máx. 2 (P2-04 clique) · área de segurança de `regras-de-qualidade.md`.
