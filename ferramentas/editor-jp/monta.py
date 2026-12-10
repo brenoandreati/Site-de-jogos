@@ -69,7 +69,7 @@ for x, y in keep[1:]:
 p = dict(dur=dur, video=f'jp/{vid}.mp4', words=words, planos=planos, origem=sp['origem'], blocos=blocos,
          legY=sp['legY'], editY=sp['editY'])
 if sp.get('faixa'): p['faixa'] = sp['faixa']
-for k in ('seguirY', 'destaque', 'escala', 'faixaCor'):
+for k in ('seguirY', 'destaque', 'escala', 'faixaCor', 'zoomBase', 'minusc'):
     if sp.get(k): p[k] = sp[k]
 sfx = []
 if sp.get('seguir'):

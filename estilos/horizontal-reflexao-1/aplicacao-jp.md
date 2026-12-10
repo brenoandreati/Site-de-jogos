@@ -51,6 +51,6 @@
 - A barra fica branca ou dourada?
 
 ## Decidido pelo Breno (10/12/2026)
-- Vídeo deitado dentro do 9:16: **faixas pretas** (não azul-marinho) em cima e embaixo; bloco editorial na faixa de cima, alinhado à esquerda; legenda pequena na faixa de baixo.
+- Vídeo deitado dentro do 9:16: **faixas pretas** (não azul-marinho) em cima e embaixo. O vídeo ganha zoom de ~118% ancorado na esquerda (o rosto vai pro centro-direita) e o **bloco editorial fica EM CIMA DO VÍDEO, na lateral esquerda**, como na referência: linha pequena fina, ênfase em Lora itálica, palavra final grande em Montserrat 800 **minúscula**, tudo branco. Legenda pequena na faixa de baixo.
 - **Textos todos brancos**: sem dourado na palavra final e barra branca (como na referência).
 - Vídeo em pé (rosto grande): bloco no alto, fora do rosto, **menor** (escala ~72%) e branco.

@@ -1,6 +1,6 @@
 E = lambda at, k, s: (at, k, s)
 SPECS = {
-'v1': dict(take='v1_c1', destaque='#FFFFFF', faixaCor='#000000', origem='44% 50%', faixa=[596, 1324], legY=1380, editY=290, seguirY=1400, zoom=1.08,
+'v1': dict(take='v1_c1', destaque='#FFFFFF', faixaCor='#000000', origem='0% 50%', zoomBase=1.18, minusc=True, escala=0.7, faixa=[530, 1390], legY=1415, editY=760, seguirY=1405, zoom=1.06,
   seguir='me segue aqui', sfx=[('te salvar', 'whoosh')],
   blocos=[
     dict(tipo='edit', ate='te salvar', linhas=[E('meu irmão', 'peq', 'meu irmão,'), E('ninguém vai', 'enf', 'ninguém vai'), E('te salvar', 'fim', 'te salvar')]),

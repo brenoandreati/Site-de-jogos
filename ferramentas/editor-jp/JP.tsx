@@ -4,6 +4,7 @@ const FPS = 30;
 const NAVY = '#16294A', OFF = '#F4F1EA';
 const DOURADO = '#E0B84F';
 let OURO = DOURADO;
+let MINUSC = false;
 // regras-de-qualidade.md: entrada ease-out (rápida, freia), blur só durante o movimento
 const easeOut = Easing.bezier(0.16, 1, 0.3, 1);
 const ent = (t: number, a: number, d = 0.3) => interpolate(t, [a, a + d], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: easeOut});
@@ -14,7 +15,7 @@ export type JPProps = {
   dur: number; video: string; words: [number, number, string][];
   planos: [number, number][]; // [início, zoom]
   origem: string; faixa?: [number, number]; // área do vídeo 16:9 dentro do 9:16 (y0, y1)
-  blocos: Bloco[]; seguir?: number; seguirY?: number; destaque?: string; escala?: number; faixaCor?: string; legY: number; editY: number; sfx?: [number, string, number][];
+  blocos: Bloco[]; seguir?: number; seguirY?: number; destaque?: string; escala?: number; faixaCor?: string; zoomBase?: number; minusc?: boolean; legY: number; editY: number; sfx?: [number, string, number][];
 };
 
 const Palavra: React.FC<{s: string; t0: number; t: number; style: React.CSSProperties; barra?: boolean}> = ({s, t0, t, style, barra}) => {
@@ -31,9 +32,9 @@ const Frase: React.FC<{s: string; t0: number; t: number; style: React.CSSPropert
   <div>{s.split(' ').map((w, i) => <Palavra key={i} s={w} t0={t0 + i * passo} t={t} style={style} barra={barra} />)}</div>
 );
 const est = (): Record<Linha['k'], React.CSSProperties> => ({
-  peq: {font: '500 46px/1.25 Montserrat', color: '#fff'},
-  enf: {font: 'italic 600 92px/1.08 Lora', color: '#fff'},
-  fim: {font: '800 96px/1.05 Montserrat', color: OURO, textTransform: 'uppercase'},
+  peq: {font: MINUSC ? '500 50px/1.35 Montserrat' : '500 46px/1.25 Montserrat', color: '#fff'},
+  enf: {font: MINUSC ? 'italic 600 92px/1.2 Lora' : 'italic 600 92px/1.08 Lora', color: '#fff'},
+  fim: {font: MINUSC ? '800 120px/1.1 Montserrat' : '800 96px/1.05 Montserrat', color: OURO, textTransform: MINUSC ? 'none' : 'uppercase', letterSpacing: MINUSC ? '-0.02em' : undefined},
   gde: {font: '900 112px/1.0 Montserrat', color: OURO, textTransform: 'uppercase'},
 });
 const sombra = '0 4px 26px rgba(0,0,0,0.7), 0 0 3px rgba(0,0,0,0.5)';
@@ -126,6 +127,7 @@ const Seguir: React.FC<{t0: number; t: number; y: number}> = ({t0, t, y}) => {
 export const JP: React.FC<JPProps> = (p) => {
   const t = useCurrentFrame() / FPS;
   OURO = p.destaque || DOURADO;
+  MINUSC = !!p.minusc;
   let z = 1;
   for (const [a, zz] of p.planos) if (t >= a) z = zz;
   const fontes = [500, 600, 800, 900].map((w) => `@font-face{font-family:Montserrat;font-weight:${w};src:url(${staticFile(`fonts/montserrat-latin-${w === 500 ? 600 : w}-normal.woff2`)})}`).join('') + `@font-face{font-family:Lora;font-weight:600;font-style:italic;src:url(${staticFile('fonts/lora-latin-600-italic.woff2')})}`;
@@ -133,7 +135,7 @@ export const JP: React.FC<JPProps> = (p) => {
   return (
     <AbsoluteFill style={{background: p.faixaCor || NAVY}}>
       <style>{fontes}</style>
-      <AbsoluteFill style={{transform: `scale(${z})`, transformOrigin: p.origem, filter: 'saturate(1.04) sepia(0.04) contrast(1.03)'}}>
+      <AbsoluteFill style={{transform: `scale(${z * (p.zoomBase || 1)})`, transformOrigin: p.origem, filter: 'saturate(1.04) sepia(0.04) contrast(1.03)'}}>
         <OffthreadVideo src={staticFile(p.video)} />
       </AbsoluteFill>
       {!fx && <div style={{position: 'absolute', left: 0, right: 0, top: 980, bottom: 0, background: 'linear-gradient(180deg, rgba(22,41,74,0) 0%, rgba(22,41,74,0.55) 45%, rgba(22,41,74,0.7) 100%)'}} />}
