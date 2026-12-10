@@ -15,7 +15,7 @@ export type JPProps = {
   dur: number; video: string; words: [number, number, string][];
   planos: [number, number][]; // [início, zoom]
   origem: string; faixa?: [number, number]; // área do vídeo 16:9 dentro do 9:16 (y0, y1)
-  blocos: Bloco[]; seguir?: number; seguirY?: number; destaque?: string; escala?: number; faixaCor?: string; zoomBase?: number; minusc?: boolean; legY: number; editY: number; sfx?: [number, string, number][];
+  blocos: Bloco[]; seguir?: number; seguirY?: number; destaque?: string; escala?: number; faixaCor?: string; zoomBase?: number; minusc?: boolean; lateral?: boolean; largura?: number; legY: number; editY: number; sfx?: [number, string, number][];
 };
 
 const Palavra: React.FC<{s: string; t0: number; t: number; style: React.CSSProperties; barra?: boolean}> = ({s, t0, t, style, barra}) => {
@@ -39,7 +39,7 @@ const est = (): Record<Linha['k'], React.CSSProperties> => ({
 });
 const sombra = '0 4px 26px rgba(0,0,0,0.7), 0 0 3px rgba(0,0,0,0.5)';
 
-const BlocoView: React.FC<{b: Bloco; t: number; editY: number; legY: number; escala?: number}> = ({b, t, editY, legY, escala = 1}) => {
+const BlocoView: React.FC<{b: Bloco; t: number; editY: number; legY: number; escala?: number; largura?: number}> = ({b, t, editY, legY, escala = 1, largura = 880}) => {
   const EST = est();
   const sai = interpolate(t, [b.ate - 0.25, b.ate], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.cubic)});
   const vis = b.linhas.filter((l) => t >= l.t - 0.2);
@@ -80,7 +80,7 @@ const BlocoView: React.FC<{b: Bloco; t: number; editY: number; legY: number; esc
   }
   // edit: bloco editorial à esquerda (horizontal-reflexao-1)
   return (
-    <div style={{position: 'absolute', left: 80, width: (1080 - 200) / escala, top: editY, transform: `scale(${escala})`, transformOrigin: 'left top', opacity: sai, filter: `blur(${(1 - sai) * 14}px)`, textShadow: sombra}}>
+    <div style={{position: 'absolute', left: 80, width: largura / escala, top: editY, transform: `scale(${escala})`, transformOrigin: 'left top', opacity: sai, filter: `blur(${(1 - sai) * 14}px)`, textShadow: sombra}}>
       {vis.map((l, i) => <Frase key={i} s={l.s} t0={l.t} t={t} style={EST[l.k]} barra={l.k !== 'peq'} />)}
     </div>
   );
@@ -100,6 +100,19 @@ const Legenda: React.FC<{p: JPProps; t: number}> = ({p, t}) => {
   });
   const grp = g.find((x, i) => t >= x[0][0] - 0.05 && t < (g[i + 1] ? g[i + 1][0][0] - 0.05 : x[x.length - 1][1] + 0.4));
   if (!grp) return null;
+  if (p.lateral) {
+    // legenda na lateral (referência do carro): frase pequena + última palavra grande
+    const e = p.escala || 1, EST = est();
+    // palavra grande = a mais longa da frase (a que carrega o sentido), na ordem de leitura
+    const lim = (w: string) => w.replace(/[^\p{L}\p{N}]/gu, '').length;
+    const k = grp.reduce((m, w, i) => (lim(w[2]) > lim(grp[m][2]) ? i : m), 0);
+    return (
+      <div style={{position: 'absolute', left: 80, width: (p.largura || 880) / e, top: p.editY, transform: `scale(${e})`, transformOrigin: 'left top', textShadow: sombra}}>
+        {[grp.slice(0, k), grp.slice(k, k + 1), grp.slice(k + 1)].map((parte, j) => parte.length > 0 && (
+          <div key={j}>{parte.map((w) => t >= w[0] - 0.05 && <Palavra key={w[0]} s={w[2].toLowerCase().replace(/[.,!?]$/, '')} t0={w[0] - 0.05} t={t} style={j === 1 ? EST.fim : EST.peq} />)}</div>))}
+      </div>
+    );
+  }
   return (
     <div style={{position: 'absolute', left: 80, right: 80, top: p.legY, textAlign: 'center', textShadow: sombra}}>
       {grp.map((w, i) => t >= w[0] - 0.05 && <Palavra key={i} s={w[2].toLowerCase().replace(/[.,!?]$/, '')} t0={w[0] - 0.05} t={t} style={{font: '600 50px/1.25 Montserrat', color: '#fff'}} />)}
@@ -144,7 +157,7 @@ export const JP: React.FC<JPProps> = (p) => {
         <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: fx[0], background: p.faixaCor || NAVY}} />
         <div style={{position: 'absolute', left: 0, right: 0, top: fx[1], bottom: 0, background: p.faixaCor || NAVY}} />
       </>}
-      {p.blocos.filter((b) => t >= b.de && t < b.ate).map((b) => <BlocoView key={b.de} b={b} t={t} editY={p.editY} legY={p.legY} escala={p.escala} />)}
+      {p.blocos.filter((b) => t >= b.de && t < b.ate).map((b) => <BlocoView key={b.de} b={b} t={t} editY={p.editY} legY={p.legY} escala={p.escala} largura={p.largura} />)}
       <Legenda p={p} t={t} />
       {p.seguir !== undefined && t >= p.seguir && <Seguir t0={p.seguir} t={t} y={p.seguirY ?? p.legY - 200} />}
       {(p.sfx || []).map(([at, f, v], i) => <Sequence key={i} from={Math.max(0, Math.round(at * FPS))}><Audio src={staticFile(`sfx/${f}.wav`)} volume={v} /></Sequence>)}

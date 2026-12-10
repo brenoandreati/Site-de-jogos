@@ -51,6 +51,7 @@
 - A barra fica branca ou dourada?
 
 ## Decidido pelo Breno (10/12/2026)
-- Vídeo deitado dentro do 9:16: **faixas pretas** (não azul-marinho) em cima e embaixo. O vídeo ganha zoom de ~118% ancorado na esquerda (o rosto vai pro centro-direita) e o **bloco editorial fica EM CIMA DO VÍDEO, na lateral esquerda**, como na referência: linha pequena fina, ênfase em Lora itálica, palavra final grande em Montserrat 800 **minúscula**, tudo branco. Tamanho: escala ~52% (pequeno, ao lado do rosto, nunca em cima dele), na altura do ombro. Legenda pequena na faixa de baixo.
-- **Textos todos brancos**: sem dourado na palavra final e barra branca (como na referência).
-- Vídeo em pé (rosto grande): bloco no alto, fora do rosto, **menor** (escala ~72%) e branco.
+- Vídeo deitado dentro do 9:16: **faixas pretas** em cima e embaixo. **Sem zoom nenhum**: o vídeo fica do tamanho original.
+- **A fala INTEIRA vai na lateral esquerda, em cima do vídeo** (não existe legenda embaixo). Cada frase: palavras pequenas (Montserrat 500) e a palavra mais forte da frase grande (Montserrat 800, minúscula), na ordem de leitura. As frases-chave usam o bloco editorial (com Lora itálica).
+- Tudo **branco**, pequeno (escala ~52%), largura máxima ~330 px, ao lado do rosto, nunca em cima dele.
+- Vídeo em pé (rosto grande): bloco no alto, fora do rosto, menor (escala ~72%) e branco.

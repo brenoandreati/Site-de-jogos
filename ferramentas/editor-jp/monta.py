@@ -66,10 +66,11 @@ for x, y in keep[1:]:
     t = rm(x)
     if t - planos[-1][0] > 2.5:
         z = sp.get('zoom', 1.1) if z == 1 else 1; planos.append([round(t, 3), z])
+if sp.get('zoom') == 1: planos = [[0, 1]]
 p = dict(dur=dur, video=f'jp/{vid}.mp4', words=words, planos=planos, origem=sp['origem'], blocos=blocos,
          legY=sp['legY'], editY=sp['editY'])
 if sp.get('faixa'): p['faixa'] = sp['faixa']
-for k in ('seguirY', 'destaque', 'escala', 'faixaCor', 'zoomBase', 'minusc'):
+for k in ('seguirY', 'destaque', 'escala', 'faixaCor', 'zoomBase', 'minusc', 'lateral', 'largura'):
     if sp.get(k): p[k] = sp[k]
 sfx = []
 if sp.get('seguir'):
