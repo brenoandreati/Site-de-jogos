@@ -5,7 +5,7 @@ const NAVY = '#03081B', OURO = '#E0B84F';
 type Txt = {t: number; peq?: string; gde?: string; gdeT?: number; peq2?: string; cont?: {n: number; suf: string; t0: number; ano?: boolean}};
 export type Bloco = {de: number; ate: number; tipo: 'rosto' | 'card' | 'tabela' | 'final'; pb?: boolean; zoom?: boolean; icone?: string;
   txt?: Txt[]; titulo?: string; lista?: [number, string][]; cols?: [number, string][]};
-export type TalisProps = {dur: number; video: string; blocos: Bloco[]};
+export type TalisProps = {dur: number; video: string; blocos: Bloco[]; legTop?: number};
 const ease = Easing.bezier(0.22, 1, 0.36, 1);
 const ent = (t: number, a: number, d = 0.25) => interpolate(t, [a, a + d], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
 const ICO: Record<string, string> = {
@@ -24,6 +24,12 @@ const ICO: Record<string, string> = {
   presente: 'M4 10h16v4H4zM5 14h14v7H5zM12 10v11M12 10c-2-4-6-4-6-1 0 1 1 1 6 1zM12 10c2-4 6-4 6-1 0 1-1 1-6 1z',
   calendario: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5',
   msg: 'M4 5h16v11H9l-5 4z',
+  balanca: 'M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 006 0zM19 7l-3 7a3 3 0 006 0z',
+  pessoa: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 3.6-6 8-6s8 2 8 6',
+  caixa: 'M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8',
+  escudo: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3zM8.5 12l2.5 2.5 4.5-5',
+  link: 'M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1',
+  pin: 'M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 100-5 2.5 2.5 0 000 5z',
 };
 const Pal: React.FC<{s: string; t0: number; t: number; style: React.CSSProperties}> = ({s, t0, t, style}) => (
   <div style={style}>{s.split(' ').map((w, i) => { const a = ent(t, t0 + i * 0.07, 0.22); return <span key={i} style={{display: 'inline-block', opacity: a, filter: `blur(${(1 - a) * 8}px)`, transform: `translateY(${(1 - a) * 18}px)`, marginRight: '0.24em'}}>{w}</span>; })}</div>
@@ -85,11 +91,11 @@ const Tabela: React.FC<{b: Bloco; t: number}> = ({b, t}) => {
     </AbsoluteFill>
   );
 };
-const LegRosto: React.FC<{b: Bloco; t: number}> = ({b, t}) => {
+const LegRosto: React.FC<{b: Bloco; t: number; top?: number}> = ({b, t, top}) => {
   const x = atual(b.txt, t);
   if (!x) return null;
   return (
-    <div key={x.t} style={{position: 'absolute', left: 60, right: 60, top: 1170, textAlign: 'center', textShadow: '0 4px 24px rgba(0,0,0,0.75), 0 0 3px rgba(0,0,0,0.6)'}}>
+    <div key={x.t} style={{position: 'absolute', left: 60, right: 60, top: top ?? 1170, textAlign: 'center', textShadow: '0 4px 24px rgba(0,0,0,0.75), 0 0 3px rgba(0,0,0,0.6)'}}>
       {x.peq && <Pal s={x.peq} t0={x.t} t={t} style={{font: '600 44px/1.2 Montserrat', color: '#fff'}} />}
       {x.gde && <Pal s={x.gde} t0={x.gdeT ?? x.t + 0.3} t={t} style={{font: 'italic 600 108px/1.05 Lora', color: '#fff', marginTop: 2}} />}
     </div>
@@ -107,7 +113,7 @@ export const Talis: React.FC<TalisProps> = (p) => {
       <AbsoluteFill style={{transform: `scale(${x.zoom ? 1.08 : 1})`, transformOrigin: '50% 42%', filter: `${x.pb ? 'grayscale(1) contrast(1.08)' : 'saturate(1.04) sepia(0.05)'}`}}>
         <OffthreadVideo src={staticFile(p.video)} muted />
       </AbsoluteFill>
-      <LegRosto b={x} t={t} />
+      <LegRosto b={x} t={t} top={p.legTop} />
     </AbsoluteFill>
   );
   const view = (x: Bloco, op: number) => x.tipo === 'rosto' ? rosto(x, op)
