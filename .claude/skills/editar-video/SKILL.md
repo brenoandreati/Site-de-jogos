@@ -13,7 +13,7 @@ description: O editor da Scale Educação e do JP Andrade. Pega um vídeo decupa
 - `estilos/<nome>/estilo.md` + `estilos/<nome>/aplicacao-<cliente>.md` (a receita do cliente manda sobre o estilo cru)
 
 ## 1. Entradas (pedir o que faltar, não inventar)
-1. Estilo: nome da biblioteca. Se não disse, leia `estilos/INDICE.md`, sugira o que combina (1 linha de por quê) e siga.
+1. Estilo: nome da biblioteca. Se não disse, leia `estilos/INDICE.md`, sugira o que combina (1 linha de por quê) e siga. **Vídeo gravado na horizontal (carro, reflexão) sem estilo dito → use `estilo-horizontal-reflexao-1`.**
 2. Bruto ou decupagem: arquivos na ordem, ou falas com tempos de entrada/saída. Só bruto? Transcreva (Gemini) e decupe: tire respiros, erros, repetições, silêncio morto.
 3. **Perfil de destino: @scaleeducacao ou @jp.andradesilva. Se não disse, PERGUNTE antes de editar.**
 4. Objetivo: vender, ensinar, gerar Direct, gerar seguidor, salvar.
