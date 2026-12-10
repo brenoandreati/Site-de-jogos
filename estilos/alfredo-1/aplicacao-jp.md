@@ -32,3 +32,6 @@
 
 ## A confirmar
 - Se o convite é do JP (pessoal) ou da Scale (institucional): define o perfil e o CTA.
+
+## Decidido pelo Breno (10/12/2026)
+- Palavra grande, número da tela cheia e destaque da pílula em **branco** (sem dourado) nos vídeos do JP.

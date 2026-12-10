@@ -1,7 +1,9 @@
 import React from 'react';
 import {AbsoluteFill, Audio, OffthreadVideo, Sequence, staticFile, useCurrentFrame, interpolate, Easing} from 'remotion';
 const FPS = 30;
-const NAVY = '#16294A', OURO = '#E0B84F', OFF = '#F4F1EA';
+const NAVY = '#16294A', OFF = '#F4F1EA';
+const DOURADO = '#E0B84F';
+let OURO = DOURADO;
 // regras-de-qualidade.md: entrada ease-out (rápida, freia), blur só durante o movimento
 const easeOut = Easing.bezier(0.16, 1, 0.3, 1);
 const ent = (t: number, a: number, d = 0.3) => interpolate(t, [a, a + d], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: easeOut});
@@ -12,7 +14,7 @@ export type JPProps = {
   dur: number; video: string; words: [number, number, string][];
   planos: [number, number][]; // [início, zoom]
   origem: string; faixa?: [number, number]; // área do vídeo 16:9 dentro do 9:16 (y0, y1)
-  blocos: Bloco[]; seguir?: number; seguirY?: number; legY: number; editY: number; sfx?: [number, string, number][];
+  blocos: Bloco[]; seguir?: number; seguirY?: number; destaque?: string; escala?: number; faixaCor?: string; legY: number; editY: number; sfx?: [number, string, number][];
 };
 
 const Palavra: React.FC<{s: string; t0: number; t: number; style: React.CSSProperties; barra?: boolean}> = ({s, t0, t, style, barra}) => {
@@ -28,15 +30,16 @@ const Palavra: React.FC<{s: string; t0: number; t: number; style: React.CSSPrope
 const Frase: React.FC<{s: string; t0: number; t: number; style: React.CSSProperties; barra?: boolean; passo?: number}> = ({s, t0, t, style, barra, passo = 0.09}) => (
   <div>{s.split(' ').map((w, i) => <Palavra key={i} s={w} t0={t0 + i * passo} t={t} style={style} barra={barra} />)}</div>
 );
-const EST: Record<Linha['k'], React.CSSProperties> = {
+const est = (): Record<Linha['k'], React.CSSProperties> => ({
   peq: {font: '500 46px/1.25 Montserrat', color: '#fff'},
   enf: {font: 'italic 600 92px/1.08 Lora', color: '#fff'},
   fim: {font: '800 96px/1.05 Montserrat', color: OURO, textTransform: 'uppercase'},
   gde: {font: '900 112px/1.0 Montserrat', color: OURO, textTransform: 'uppercase'},
-};
+});
 const sombra = '0 4px 26px rgba(0,0,0,0.7), 0 0 3px rgba(0,0,0,0.5)';
 
-const BlocoView: React.FC<{b: Bloco; t: number; editY: number; legY: number}> = ({b, t, editY, legY}) => {
+const BlocoView: React.FC<{b: Bloco; t: number; editY: number; legY: number; escala?: number}> = ({b, t, editY, legY, escala = 1}) => {
+  const EST = est();
   const sai = interpolate(t, [b.ate - 0.25, b.ate], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.cubic)});
   const vis = b.linhas.filter((l) => t >= l.t - 0.2);
   const ultimo = (k: Linha['k']) => vis.filter((l) => l.k === k);
@@ -76,7 +79,7 @@ const BlocoView: React.FC<{b: Bloco; t: number; editY: number; legY: number}> = 
   }
   // edit: bloco editorial à esquerda (horizontal-reflexao-1)
   return (
-    <div style={{position: 'absolute', left: 80, right: 120, top: editY, opacity: sai, filter: `blur(${(1 - sai) * 14}px)`, textShadow: sombra}}>
+    <div style={{position: 'absolute', left: 80, width: (1080 - 200) / escala, top: editY, transform: `scale(${escala})`, transformOrigin: 'left top', opacity: sai, filter: `blur(${(1 - sai) * 14}px)`, textShadow: sombra}}>
       {vis.map((l, i) => <Frase key={i} s={l.s} t0={l.t} t={t} style={EST[l.k]} barra={l.k !== 'peq'} />)}
     </div>
   );
@@ -122,12 +125,13 @@ const Seguir: React.FC<{t0: number; t: number; y: number}> = ({t0, t, y}) => {
 
 export const JP: React.FC<JPProps> = (p) => {
   const t = useCurrentFrame() / FPS;
+  OURO = p.destaque || DOURADO;
   let z = 1;
   for (const [a, zz] of p.planos) if (t >= a) z = zz;
   const fontes = [500, 600, 800, 900].map((w) => `@font-face{font-family:Montserrat;font-weight:${w};src:url(${staticFile(`fonts/montserrat-latin-${w === 500 ? 600 : w}-normal.woff2`)})}`).join('') + `@font-face{font-family:Lora;font-weight:600;font-style:italic;src:url(${staticFile('fonts/lora-latin-600-italic.woff2')})}`;
   const fx = p.faixa;
   return (
-    <AbsoluteFill style={{background: NAVY}}>
+    <AbsoluteFill style={{background: p.faixaCor || NAVY}}>
       <style>{fontes}</style>
       <AbsoluteFill style={{transform: `scale(${z})`, transformOrigin: p.origem, filter: 'saturate(1.04) sepia(0.04) contrast(1.03)'}}>
         <OffthreadVideo src={staticFile(p.video)} />
@@ -135,10 +139,10 @@ export const JP: React.FC<JPProps> = (p) => {
       {!fx && <div style={{position: 'absolute', left: 0, right: 0, top: 980, bottom: 0, background: 'linear-gradient(180deg, rgba(22,41,74,0) 0%, rgba(22,41,74,0.55) 45%, rgba(22,41,74,0.7) 100%)'}} />}
       {!fx && <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 760, background: 'linear-gradient(0deg, rgba(22,41,74,0) 0%, rgba(22,41,74,0.5) 70%, rgba(22,41,74,0.6) 100%)'}} />}
       {fx && <>
-        <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: fx[0], background: NAVY}} />
-        <div style={{position: 'absolute', left: 0, right: 0, top: fx[1], bottom: 0, background: NAVY}} />
+        <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: fx[0], background: p.faixaCor || NAVY}} />
+        <div style={{position: 'absolute', left: 0, right: 0, top: fx[1], bottom: 0, background: p.faixaCor || NAVY}} />
       </>}
-      {p.blocos.filter((b) => t >= b.de && t < b.ate).map((b) => <BlocoView key={b.de} b={b} t={t} editY={p.editY} legY={p.legY} />)}
+      {p.blocos.filter((b) => t >= b.de && t < b.ate).map((b) => <BlocoView key={b.de} b={b} t={t} editY={p.editY} legY={p.legY} escala={p.escala} />)}
       <Legenda p={p} t={t} />
       {p.seguir !== undefined && t >= p.seguir && <Seguir t0={p.seguir} t={t} y={p.seguirY ?? p.legY - 200} />}
       {(p.sfx || []).map(([at, f, v], i) => <Sequence key={i} from={Math.max(0, Math.round(at * FPS))}><Audio src={staticFile(`sfx/${f}.wav`)} volume={v} /></Sequence>)}

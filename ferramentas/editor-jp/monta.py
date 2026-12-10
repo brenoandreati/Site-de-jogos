@@ -69,7 +69,8 @@ for x, y in keep[1:]:
 p = dict(dur=dur, video=f'jp/{vid}.mp4', words=words, planos=planos, origem=sp['origem'], blocos=blocos,
          legY=sp['legY'], editY=sp['editY'])
 if sp.get('faixa'): p['faixa'] = sp['faixa']
-if sp.get('seguirY'): p['seguirY'] = sp['seguirY']
+for k in ('seguirY', 'destaque', 'escala', 'faixaCor'):
+    if sp.get(k): p[k] = sp[k]
 sfx = []
 if sp.get('seguir'):
     i = acha(sp['seguir']); p['seguir'] = round(words[i][0], 3)

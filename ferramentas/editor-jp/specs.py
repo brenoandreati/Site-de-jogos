@@ -1,6 +1,6 @@
 E = lambda at, k, s: (at, k, s)
 SPECS = {
-'v1': dict(take='v1_c1', origem='44% 50%', faixa=[596, 1324], legY=1380, editY=290, seguirY=1400, zoom=1.08,
+'v1': dict(take='v1_c1', destaque='#FFFFFF', faixaCor='#000000', origem='44% 50%', faixa=[596, 1324], legY=1380, editY=290, seguirY=1400, zoom=1.08,
   seguir='me segue aqui', sfx=[('te salvar', 'whoosh')],
   blocos=[
     dict(tipo='edit', ate='te salvar', linhas=[E('meu irmão', 'peq', 'meu irmão,'), E('ninguém vai', 'enf', 'ninguém vai'), E('te salvar', 'fim', 'te salvar')]),
@@ -10,7 +10,7 @@ SPECS = {
     dict(tipo='edit', ate='faz agora', linhas=[E('escolhe uma coisa', 'peq', 'escolhe uma coisa'), E('e faz', 'enf', 'e faz'), E('hoje', 'fim', 'hoje')]),
     dict(tipo='edit', ate='atrás dela', segura=0.7, linhas=[E('a vida que você', 'peq', 'a vida que você sonhou'), E('não vai até', 'enf', 'não vai até você'), E('ir atrás', 'fim', 'ir atrás dela')]),
   ]),
-'v3': dict(take='v3_c1', origem='50% 30%', legY=1240, editY=300, zoom=1.08, seguir='e se você concorda', sfx=[('16', 'whoosh')],
+'v3': dict(take='v3_c1', destaque='#FFFFFF', origem='50% 30%', legY=1240, editY=300, zoom=1.08, seguir='e se você concorda', sfx=[('16', 'whoosh')],
   blocos=[
     dict(tipo='grande', ate='eles dormem', segura=0.3, linhas=[E('trabalhar enquanto', 'peq', '“trabalhar enquanto'), E('eles dormem', 'gde', 'eles dormem”')]),
     dict(tipo='pilula', ate='eu discordo', segura=0.8, linhas=[E('todo mundo', 'peq', 'Todo mundo compartilha essa frase.'), E('eu discordo', 'fim', 'Eu discordo.')]),
@@ -20,7 +20,7 @@ SPECS = {
     dict(tipo='grande', ate='ficar acordado', linhas=[E('então dorme', 'peq', 'então'), E('dorme', 'gde', 'dorme')]),
     dict(tipo='tela', ate='de você', segura=0.6, linhas=[E('monte o negócio', 'peq', 'monte o negócio que trabalha'), E('sem depender', 'fim', 'sem depender de você')]),
   ]),
-'v4': dict(take='v4_c1', origem='58% 38%', legY=1300, editY=250, zoom=1.08, sfx=[('menos contabilidade', 'whoosh')],
+'v4': dict(take='v4_c1', destaque='#FFFFFF', escala=0.72, origem='58% 38%', legY=1300, editY=250, zoom=1.08, sfx=[('menos contabilidade', 'whoosh')],
   blocos=[
     dict(tipo='edit', ate='para isso', segura=0.6, linhas=[E('um cara falou', 'peq', 'um cara falou:'), E('nasceu para', 'fim', '“nasceu pra isso”')]),
     dict(tipo='edit', ate='pronto meu irmão', linhas=[E('ninguém nasce', 'peq', 'ninguém'), E('nasce pronto', 'enf', 'nasce'), E('pronto', 'fim', 'pronto')]),

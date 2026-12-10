@@ -1,6 +1,6 @@
 import json, subprocess, sys
 S='/tmp/claude-0/s/570397061298/scratchpad'
-for vid, comp, idx in [('v1','JP',[0,3,5,'s']),('v2','Talis',[0,1,8,10]),('v3','JP',[0,1,3,'s']),('v4','JP',[3,4,5,8])]:
+for vid, comp, idx in [('v1','JP',[0,3,5,'s']),('v3','JP',[0,1,3,'s']),('v4','JP',[3,4,5,8])]:
     p = json.load(open(f'{S}/props_{vid}.json')); ims = []
     for i in idx:
         if i == 's': t = p['seguir'] + 1.4
