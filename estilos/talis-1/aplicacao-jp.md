@@ -39,3 +39,6 @@ O vídeo sempre começa com o rosto do JP falando, com a legenda no rosto. O mot
 
 ## Decisão do Breno (10/12/2026): nada em cima do rosto
 Legenda e motion nunca ficam no rosto. Quando o JP aparece mais baixo no quadro (ex.: sala de parede branca), desça a legenda do rosto para o peito (`legTop` 1380 no Talis.tsx) e confira num quadro antes de renderizar. Se o estilo alfredo-1 obrigar as pílulas a ficarem em cima do rosto, use o talis-1 nesse vídeo.
+
+## Decidido pelo Breno (11/12/2026)
+- Reflexão curta ("tudo que você adia cobra juros"): pode sair **simples, só com legenda**, sem cards nem motion. Usar a composição JP sem blocos e sem zoom.

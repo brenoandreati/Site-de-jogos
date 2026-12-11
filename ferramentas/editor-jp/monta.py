@@ -41,6 +41,8 @@ dur = round(sum(y - x for x, y in keep), 3)
 # palavras no tempo novo (só as que ficaram)
 pulado = lambda t: not any(x - 0.01 <= t <= y + 0.01 for x, y in keep)
 words = [[round(rm(w[0]),3), round(rm(w[1]),3), w[2].strip()] for w in W if not pulado((w[0]+w[1])/2) and (not corte_fim or w[0] < corte_fim)]
+for a, b in sp.get('trocar', {}).items():
+    for w in words: w[2] = w[2].replace(a, b)
 N = [nrm(w[2]) for w in words]
 def acha(frase, de=0):
     toks = [nrm(x) for x in frase.split()]
@@ -70,7 +72,7 @@ if sp.get('zoom') == 1: planos = [[0, 1]]
 p = dict(dur=dur, video=f'jp/{vid}.mp4', words=words, planos=planos, origem=sp['origem'], blocos=blocos,
          legY=sp['legY'], editY=sp['editY'])
 if sp.get('faixa'): p['faixa'] = sp['faixa']
-for k in ('seguirY', 'destaque', 'escala', 'faixaCor', 'zoomBase', 'minusc', 'lateral', 'largura'):
+for k in ('seguirY', 'destaque', 'escala', 'faixaCor', 'zoomBase', 'minusc', 'lateral', 'largura', 'dividida'):
     if sp.get(k): p[k] = sp[k]
 sfx = []
 if sp.get('seguir'):

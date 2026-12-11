@@ -55,3 +55,7 @@
 - **A fala INTEIRA vai na lateral esquerda, em cima do vídeo** (não existe legenda embaixo). Cada frase: palavras pequenas (Montserrat 500) e a palavra mais forte da frase grande (Montserrat 800, minúscula), na ordem de leitura. As frases-chave usam o bloco editorial (com Lora itálica).
 - Tudo **branco**, pequeno (escala ~52%), largura máxima ~330 px, ao lado do rosto, nunca em cima dele.
 - Vídeo em pé (rosto grande): bloco no alto, fora do rosto, menor (escala ~72%) e branco.
+
+## Decidido pelo Breno (11/12/2026)
+- Conferir a legenda contra os nomes reais: o Whisper escreveu "Aguitar" no lugar de **Agatha**. Nomes próprios sempre revisados antes do render (no `specs.py`, chave `trocar`).
+- Vídeo em pé de reflexão (academia): sai deste estilo e vai para a **tela dividida** (ver `gabe-tela-dividida-1/aplicacao-jp.md`).

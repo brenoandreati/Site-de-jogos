@@ -1,6 +1,6 @@
 E = lambda at, k, s: (at, k, s)
 SPECS = {
-'v1': dict(take='v1_c1', destaque='#FFFFFF', faixaCor='#000000', origem='50% 50%', minusc=True, lateral=True, largura=330, escala=0.52, faixa=[596, 1324], legY=1380, editY=820, seguirY=1400, zoom=1,
+'v1': dict(take='v1_c1', trocar={'Aguitar': 'Agatha'}, destaque='#FFFFFF', faixaCor='#000000', origem='50% 50%', minusc=True, lateral=True, largura=330, escala=0.52, faixa=[596, 1324], legY=1380, editY=820, seguirY=1400, zoom=1,
   seguir='me segue aqui', sfx=[('te salvar', 'whoosh')],
   blocos=[
     dict(tipo='edit', ate='te salvar', linhas=[E('meu irmão', 'peq', 'meu irmão,'), E('ninguém vai', 'enf', 'ninguém vai'), E('te salvar', 'fim', 'te salvar')]),
@@ -20,7 +20,7 @@ SPECS = {
     dict(tipo='grande', ate='ficar acordado', linhas=[E('então dorme', 'peq', 'então'), E('dorme', 'gde', 'dorme')]),
     dict(tipo='tela', ate='de você', segura=0.6, linhas=[E('monte o negócio', 'peq', 'monte o negócio que trabalha'), E('sem depender', 'fim', 'sem depender de você')]),
   ]),
-'v4': dict(take='v4_c1', destaque='#FFFFFF', escala=0.72, origem='58% 38%', legY=1300, editY=250, zoom=1.08, sfx=[('menos contabilidade', 'whoosh')],
+'v4': dict(take='v4_c1', destaque='#FFFFFF', escala=1.1, largura=920, origem='50% 50%', legY=1000, editY=430, seguirY=640, zoom=1, dividida=dict(corteY=330, titulo=['reflexão', 'ninguém nasce pronto']), sfx=[('menos contabilidade', 'whoosh')],
   blocos=[
     dict(tipo='edit', ate='para isso', segura=0.6, linhas=[E('um cara falou', 'peq', 'um cara falou:'), E('nasceu para', 'fim', '“nasceu pra isso”')]),
     dict(tipo='edit', ate='pronto meu irmão', linhas=[E('ninguém nasce', 'peq', 'ninguém'), E('nasce pronto', 'enf', 'nasce'), E('pronto', 'fim', 'pronto')]),
@@ -47,3 +47,5 @@ SPECS['v2'] = dict(take='v2_c1', comp='Talis', legTop=1250, blocos=[
   dict(tipo='rosto', at='então já me segue', pb=True, txt=[X('então já me segue', 'Aqui eu não adio nada.')]),
   dict(tipo='final', at='eu entrego tudo', icone='pessoa', txt=[X('eu entrego tudo', 'Siga', '@jp.andradesilva', 'entrego')]),
 ])
+
+SPECS['v2s'] = dict(take='v2_c1', destaque='#FFFFFF', origem='50% 50%', legY=1400, editY=300, zoom=1, blocos=[])

@@ -5,6 +5,7 @@ const NAVY = '#16294A', OFF = '#F4F1EA';
 const DOURADO = '#E0B84F';
 let OURO = DOURADO;
 let MINUSC = false;
+let BARRA = DOURADO;
 // regras-de-qualidade.md: entrada ease-out (rápida, freia), blur só durante o movimento
 const easeOut = Easing.bezier(0.16, 1, 0.3, 1);
 const ent = (t: number, a: number, d = 0.3) => interpolate(t, [a, a + d], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: easeOut});
@@ -15,7 +16,7 @@ export type JPProps = {
   dur: number; video: string; words: [number, number, string][];
   planos: [number, number][]; // [início, zoom]
   origem: string; faixa?: [number, number]; // área do vídeo 16:9 dentro do 9:16 (y0, y1)
-  blocos: Bloco[]; seguir?: number; seguirY?: number; destaque?: string; escala?: number; faixaCor?: string; zoomBase?: number; minusc?: boolean; lateral?: boolean; largura?: number; legY: number; editY: number; sfx?: [number, string, number][];
+  blocos: Bloco[]; seguir?: number; seguirY?: number; destaque?: string; escala?: number; faixaCor?: string; zoomBase?: number; minusc?: boolean; lateral?: boolean; largura?: number; legY: number; editY: number; dividida?: {corteY: number; titulo?: [string, string]}; sfx?: [number, string, number][];
 };
 
 const Palavra: React.FC<{s: string; t0: number; t: number; style: React.CSSProperties; barra?: boolean}> = ({s, t0, t, style, barra}) => {
@@ -23,7 +24,7 @@ const Palavra: React.FC<{s: string; t0: number; t: number; style: React.CSSPrope
   const b = barra ? interpolate(t, [t0 - 0.16, t0 - 0.08, t0, t0 + 0.06], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 0;
   return (
     <span style={{position: 'relative', display: 'inline-block', marginRight: '0.26em', font: style.font}}>
-      {b > 0 && <span style={{position: 'absolute', inset: '8% -2%', background: OURO, transformOrigin: 'left', transform: `scaleX(${b})`}} />}
+      {b > 0 && <span style={{position: 'absolute', inset: '8% -2%', background: BARRA, transformOrigin: 'left', transform: `scaleX(${b})`}} />}
       <span style={{...style, display: 'inline-block', opacity: a, filter: `blur(${(1 - a) * 10}px)`, transform: `translateY(${(1 - a) * 22}px)`}}>{s}</span>
     </span>
   );
@@ -87,7 +88,7 @@ const BlocoView: React.FC<{b: Bloco; t: number; editY: number; legY: number; esc
 };
 
 const Legenda: React.FC<{p: JPProps; t: number}> = ({p, t}) => {
-  if (p.blocos.some((b) => t >= b.de && t < b.ate) || (p.seguir !== undefined && t >= p.seguir)) return null;
+  if ((!p.dividida && p.blocos.some((b) => t >= b.de && t < b.ate)) || (p.seguir !== undefined && t >= p.seguir)) return null;
   // grupos de até 5 palavras, quebrando em pontuação ou pausa
   const g: [number, number, string][][] = [];
   let cur: [number, number, string][] = [];
@@ -141,6 +142,7 @@ export const JP: React.FC<JPProps> = (p) => {
   const t = useCurrentFrame() / FPS;
   OURO = p.destaque || DOURADO;
   MINUSC = !!p.minusc;
+  BARRA = p.dividida ? DOURADO : OURO;
   let z = 1;
   for (const [a, zz] of p.planos) if (t >= a) z = zz;
   const fontes = [500, 600, 800, 900].map((w) => `@font-face{font-family:Montserrat;font-weight:${w};src:url(${staticFile(`fonts/montserrat-latin-${w === 500 ? 600 : w}-normal.woff2`)})}`).join('') + `@font-face{font-family:Lora;font-weight:600;font-style:italic;src:url(${staticFile('fonts/lora-latin-600-italic.woff2')})}`;
@@ -148,11 +150,26 @@ export const JP: React.FC<JPProps> = (p) => {
   return (
     <AbsoluteFill style={{background: p.faixaCor || NAVY}}>
       <style>{fontes}</style>
-      <AbsoluteFill style={{transform: `scale(${z * (p.zoomBase || 1)})`, transformOrigin: p.origem, filter: 'saturate(1.04) sepia(0.04) contrast(1.03)'}}>
+      {p.dividida ? <>
+        {/* tela dividida (gabe-tela-dividida-1): painel em cima, JP embaixo com o corpo cortado */}
+        <div style={{position: 'absolute', left: 0, right: 0, top: 960, bottom: 0, overflow: 'hidden'}}>
+          <div style={{position: 'absolute', left: 0, width: 1080, height: 1920, top: -p.dividida.corteY, filter: 'saturate(1.04) sepia(0.04) contrast(1.03)'}}><OffthreadVideo src={staticFile(p.video)} /></div>
+          <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 260, background: 'linear-gradient(180deg, rgba(22,41,74,0.85), rgba(22,41,74,0))'}} />
+        </div>
+        <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 960, background: NAVY, overflow: 'hidden'}}>
+          <AbsoluteFill style={{background: 'repeating-linear-gradient(135deg, rgba(255,255,255,0.035) 0 2px, transparent 2px 46px)'}} />
+          {p.dividida.titulo && !p.blocos.some((b) => t >= b.de - 0.3 && t < b.ate + 0.3) && (p.seguir === undefined || t < p.seguir) && (
+            <div style={{position: 'absolute', left: 90, right: 90, top: 330, opacity: interpolate(Math.min(...p.blocos.map((b) => Math.min(Math.abs(t - b.de), Math.abs(t - b.ate))), 9), [0.3, 0.6], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}}>
+              <div style={{display: 'flex', alignItems: 'center', gap: 18, font: '600 38px Montserrat', color: DOURADO, letterSpacing: '0.08em', textTransform: 'uppercase'}}><div style={{width: 56, height: 4, background: DOURADO}} />{p.dividida.titulo[0]}</div>
+              <div style={{marginTop: 24, font: '800 104px/1.05 Montserrat', color: '#fff', letterSpacing: '-0.02em'}}>{p.dividida.titulo[1]}</div>
+            </div>)}
+        </div>
+        <div style={{position: 'absolute', left: 0, right: 0, top: 958, height: 4, background: DOURADO, opacity: 0.8}} />
+      </> : <AbsoluteFill style={{transform: `scale(${z * (p.zoomBase || 1)})`, transformOrigin: p.origem, filter: 'saturate(1.04) sepia(0.04) contrast(1.03)'}}>
         <OffthreadVideo src={staticFile(p.video)} />
-      </AbsoluteFill>
-      {!fx && <div style={{position: 'absolute', left: 0, right: 0, top: 980, bottom: 0, background: 'linear-gradient(180deg, rgba(22,41,74,0) 0%, rgba(22,41,74,0.55) 45%, rgba(22,41,74,0.7) 100%)'}} />}
-      {!fx && <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 760, background: 'linear-gradient(0deg, rgba(22,41,74,0) 0%, rgba(22,41,74,0.5) 70%, rgba(22,41,74,0.6) 100%)'}} />}
+      </AbsoluteFill>}
+      {!fx && !p.dividida && <div style={{position: 'absolute', left: 0, right: 0, top: 980, bottom: 0, background: 'linear-gradient(180deg, rgba(22,41,74,0) 0%, rgba(22,41,74,0.55) 45%, rgba(22,41,74,0.7) 100%)'}} />}
+      {!fx && !p.dividida && <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 760, background: 'linear-gradient(0deg, rgba(22,41,74,0) 0%, rgba(22,41,74,0.5) 70%, rgba(22,41,74,0.6) 100%)'}} />}
       {fx && <>
         <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: fx[0], background: p.faixaCor || NAVY}} />
         <div style={{position: 'absolute', left: 0, right: 0, top: fx[1], bottom: 0, background: p.faixaCor || NAVY}} />
