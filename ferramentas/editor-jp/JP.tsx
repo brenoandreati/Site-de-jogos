@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, OffthreadVideo, Sequence, staticFile, useCurrentFrame, interpolate, Easing} from 'remotion';
+import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame, interpolate, Easing} from 'remotion';
 const FPS = 30;
 const NAVY = '#16294A', OFF = '#F4F1EA';
 const DOURADO = '#E0B84F';
@@ -16,7 +16,7 @@ export type JPProps = {
   dur: number; video: string; words: [number, number, string][];
   planos: [number, number][]; // [início, zoom]
   origem: string; faixa?: [number, number]; // área do vídeo 16:9 dentro do 9:16 (y0, y1)
-  blocos: Bloco[]; seguir?: number; seguirY?: number; destaque?: string; escala?: number; faixaCor?: string; zoomBase?: number; minusc?: boolean; lateral?: boolean; largura?: number; legY: number; editY: number; dividida?: {corteY: number; titulo?: [string, string]}; sfx?: [number, string, number][];
+  blocos: Bloco[]; seguir?: number; seguirY?: number; destaque?: string; escala?: number; faixaCor?: string; zoomBase?: number; minusc?: boolean; lateral?: boolean; largura?: number; legY: number; editY: number; dividida?: {corteY: number; titulo?: [string, string]}; natural?: boolean; fotos?: [number, number, string, string][]; sfx?: [number, string, number][];
 };
 
 const Palavra: React.FC<{s: string; t0: number; t: number; style: React.CSSProperties; barra?: boolean}> = ({s, t0, t, style, barra}) => {
@@ -116,7 +116,7 @@ const Legenda: React.FC<{p: JPProps; t: number}> = ({p, t}) => {
   }
   return (
     <div style={{position: 'absolute', left: 80, right: 80, top: p.legY, textAlign: 'center', textShadow: sombra}}>
-      {grp.map((w, i) => t >= w[0] - 0.05 && <Palavra key={i} s={w[2].toLowerCase().replace(/[.,!?]$/, '')} t0={w[0] - 0.05} t={t} style={{font: '600 50px/1.25 Montserrat', color: '#fff'}} />)}
+      {grp.map((w, i) => t >= w[0] - 0.05 && <Palavra key={i} s={(p.natural ? w[2] : w[2].toLowerCase()).replace(/[.,!?]$/, '')} t0={w[0] - 0.05} t={t} style={{font: '600 50px/1.25 Montserrat', color: '#fff'}} />)}
     </div>
   );
 };
@@ -175,6 +175,17 @@ export const JP: React.FC<JPProps> = (p) => {
         <div style={{position: 'absolute', left: 0, right: 0, top: fx[1], bottom: 0, background: p.faixaCor || NAVY}} />
       </>}
       {p.blocos.filter((b) => t >= b.de && t < b.ate).map((b) => <BlocoView key={b.de} b={b} t={t} editY={p.editY} legY={p.legY} escala={p.escala} largura={p.largura} />)}
+      {(p.fotos || []).filter(([a, d]) => t >= a && t < a + d).map(([a, d, src, cred]) => {
+        // foto (b-roll) em janela no alto, sem cobrir o rosto; entra e sai com ease-out
+        const k = Math.min(ent(t, a, 0.35), interpolate(t, [a + d - 0.25, a + d], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
+        return (
+          <div key={a} style={{position: 'absolute', left: 110, right: 110, top: 240, opacity: k, transform: `translateY(${(1 - k) * 30}px) scale(${0.96 + 0.04 * k})`, filter: `blur(${(1 - k) * 8}px)`}}>
+            <div style={{borderRadius: 36, overflow: 'hidden', border: '3px solid rgba(255,255,255,0.9)', boxShadow: '0 24px 70px rgba(0,0,0,0.45)'}}>
+              <Img src={staticFile(src)} style={{display: 'block', width: '100%', height: 520, objectFit: 'cover'}} />
+            </div>
+            <div style={{marginTop: 10, font: '500 22px Montserrat', color: 'rgba(255,255,255,0.85)', textAlign: 'right', textShadow: sombra}}>{cred}</div>
+          </div>);
+      })}
       <Legenda p={p} t={t} />
       {p.seguir !== undefined && t >= p.seguir && <Seguir t0={p.seguir} t={t} y={p.seguirY ?? p.legY - 200} />}
       {(p.sfx || []).map(([at, f, v], i) => <Sequence key={i} from={Math.max(0, Math.round(at * FPS))}><Audio src={staticFile(`sfx/${f}.wav`)} volume={v} /></Sequence>)}

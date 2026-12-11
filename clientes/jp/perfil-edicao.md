@@ -27,3 +27,8 @@
 - Dgsc8nTx2ZS (21 s) "No longo prazo eu não perco", 5 cenários
 - Dgs5OxLRMYD no carro, "ninguém posta o começo", R$ 164
 - Dgkf4lIhhr7 caso Garoto, Vila Velha, 1929
+
+## Decidido pelo Breno (11/12/2026): edição "padrão"
+- Quando ele pedir o "padrão": só cortar erros e pausas, legenda branca simples (Montserrat 600, 1 linha embaixo do queixo), **com maiúsculas e minúsculas normais** (nada de tudo minúsculo nem de palavra grande/pequena).
+- Imagens da internet só com licença livre (ex.: Wikimedia Commons) e com crédito na tela; nada de foto de jornal ou de construtora.
+- "40%": o Whisper separa o "%" da palavra; o `monta.py` junta antes de cortar (senão corta o "por cento" do áudio).

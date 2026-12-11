@@ -7,7 +7,10 @@ def nrm(s):
 exec(open(f'{S}/specs.py', encoding='utf8').read())  # define SPECS
 vid = sys.argv[1]; sp = SPECS[vid]
 segs = json.load(open(f"{S}/brutos/aud/{sp['take']}.json"))
-W = [w for sg in segs for w in sg['w'] if nrm(w[2])]
+W = []
+for w in (w for sg in segs for w in sg['w']):
+    if w[2].strip() == '%' and W: W[-1] = [W[-1][0], w[1], W[-1][2].strip() + '%']  # "40" + "%" = "40%" (senão o corte come o "por cento")
+    elif nrm(w[2]): W.append(list(w))
 src = f"{S}/rm/public/jp/{sp['take']}.mp4"
 dur0 = float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',src],capture_output=True,text=True).stdout)
 corte_fim = sp.get('fim')  # corta tudo depois deste tempo do bruto
@@ -72,8 +75,9 @@ if sp.get('zoom') == 1: planos = [[0, 1]]
 p = dict(dur=dur, video=f'jp/{vid}.mp4', words=words, planos=planos, origem=sp['origem'], blocos=blocos,
          legY=sp['legY'], editY=sp['editY'])
 if sp.get('faixa'): p['faixa'] = sp['faixa']
-for k in ('seguirY', 'destaque', 'escala', 'faixaCor', 'zoomBase', 'minusc', 'lateral', 'largura', 'dividida'):
+for k in ('seguirY', 'destaque', 'escala', 'faixaCor', 'zoomBase', 'minusc', 'lateral', 'largura', 'dividida', 'natural'):
     if sp.get(k): p[k] = sp[k]
+if sp.get('fotos'): p['fotos'] = [[round(words[acha(at)][0] - 0.1, 3), d, src, cred] for at, d, src, cred in sp['fotos']]
 sfx = []
 if sp.get('seguir'):
     i = acha(sp['seguir']); p['seguir'] = round(words[i][0], 3)

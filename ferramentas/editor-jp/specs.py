@@ -49,3 +49,6 @@ SPECS['v2'] = dict(take='v2_c1', comp='Talis', legTop=1250, blocos=[
 ])
 
 SPECS['v2s'] = dict(take='v2_c1', destaque='#FFFFFF', origem='50% 50%', legY=1400, editY=300, zoom=1, blocos=[])
+SPECS['v5'] = dict(take='v5_c1', natural=True, destaque='#FFFFFF', origem='50% 50%', legY=1380, editY=300, zoom=1, blocos=[],
+  trocar={'Tade': 'Taj', 'caprichava': 'capixaba', 'meter': 'meteram'},
+  fotos=[('chamavam até de taj', 2.8, 'img/taj.jpg', 'Foto: Yann / Wikimedia Commons, CC BY-SA 4.0')])
