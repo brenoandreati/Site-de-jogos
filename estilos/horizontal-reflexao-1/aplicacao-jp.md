@@ -58,4 +58,4 @@
 
 ## Decidido pelo Breno (11/12/2026)
 - Conferir a legenda contra os nomes reais: o Whisper escreveu "Aguitar" no lugar de **Agatha**. Nomes próprios sempre revisados antes do render (no `specs.py`, chave `trocar`).
-- Vídeo em pé de reflexão (academia): sai deste estilo e vai para a **tela dividida** (ver `gabe-tela-dividida-1/aplicacao-jp.md`).
+- Vídeo em pé do jiu-jitsu (kimono): fica como estava (bloco no alto, branco, escala ~72%).
