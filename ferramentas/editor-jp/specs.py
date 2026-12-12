@@ -52,3 +52,6 @@ SPECS['v2s'] = dict(take='v2_c1', destaque='#FFFFFF', origem='50% 50%', legY=140
 SPECS['v5'] = dict(take='v5_c1', natural=True, destaque='#FFFFFF', origem='50% 50%', legY=1380, editY=300, zoom=1, blocos=[],
   trocar={'Tade': 'Taj', 'caprichava': 'capixaba', 'meter': 'meteram'},
   fotos=[('chamavam até de taj', 2.8, 'img/taj.jpg', 'Foto: Yann / Wikimedia Commons, CC BY-SA 4.0')])
+SPECS['v8'] = dict(take='v8_c1', natural=True, previa=True, destaque='#FFFFFF', origem='50% 50%', legY=1250, editY=300, zoom=1, pausa=0.9,
+  pular=[(0, 19.85)], fim=46.4,
+  blocos=[dict(tipo='tela', ate='800 reais', segura=0.4, linhas=[E('eu já ganhava', 'peq', 'eu já ganhava tanto'), E('eu saí pra', 'peq', 'e saí pra ganhar'), E('800 reais', 'gde', 'R$ 800')])])

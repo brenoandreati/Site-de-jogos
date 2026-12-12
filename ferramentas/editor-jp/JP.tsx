@@ -16,7 +16,7 @@ export type JPProps = {
   dur: number; video: string; words: [number, number, string][];
   planos: [number, number][]; // [início, zoom]
   origem: string; faixa?: [number, number]; // área do vídeo 16:9 dentro do 9:16 (y0, y1)
-  blocos: Bloco[]; seguir?: number; seguirY?: number; destaque?: string; escala?: number; faixaCor?: string; zoomBase?: number; minusc?: boolean; lateral?: boolean; largura?: number; legY: number; editY: number; dividida?: {corteY: number; titulo?: [string, string]}; natural?: boolean; fotos?: [number, number, string, string][]; sfx?: [number, string, number][];
+  blocos: Bloco[]; seguir?: number; seguirY?: number; destaque?: string; escala?: number; faixaCor?: string; zoomBase?: number; minusc?: boolean; lateral?: boolean; largura?: number; legY: number; editY: number; dividida?: {corteY: number; titulo?: [string, string]}; natural?: boolean; previa?: boolean; fotos?: [number, number, string, string][]; sfx?: [number, string, number][];
 };
 
 const Palavra: React.FC<{s: string; t0: number; t: number; style: React.CSSProperties; barra?: boolean}> = ({s, t0, t, style, barra}) => {
@@ -40,7 +40,7 @@ const est = (): Record<Linha['k'], React.CSSProperties> => ({
 });
 const sombra = '0 4px 26px rgba(0,0,0,0.7), 0 0 3px rgba(0,0,0,0.5)';
 
-const BlocoView: React.FC<{b: Bloco; t: number; editY: number; legY: number; escala?: number; largura?: number}> = ({b, t, editY, legY, escala = 1, largura = 880}) => {
+const BlocoView: React.FC<{b: Bloco; t: number; editY: number; legY: number; escala?: number; largura?: number; gabe?: boolean}> = ({b, t, editY, legY, escala = 1, largura = 880, gabe}) => {
   const EST = est();
   const sai = interpolate(t, [b.ate - 0.25, b.ate], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.cubic)});
   const vis = b.linhas.filter((l) => t >= l.t - 0.2);
@@ -51,7 +51,11 @@ const BlocoView: React.FC<{b: Bloco; t: number; editY: number; legY: number; esc
       <AbsoluteFill style={{background: NAVY, opacity: Math.min(k, sai), justifyContent: 'center', padding: '0 90px', filter: `blur(${(1 - Math.min(k, sai)) * 12}px)`}}>
         <AbsoluteFill style={{background: 'repeating-linear-gradient(135deg, rgba(255,255,255,0.04) 0 2px, transparent 2px 46px)'}} />
         <div style={{position: 'relative', textAlign: 'left'}}>
-          {vis.map((l, i) => <Frase key={i} s={l.s} t0={l.t} t={t} style={{...EST[l.k], ...(l.k === 'peq' ? {font: '600 56px/1.25 Montserrat', textTransform: 'uppercase'} : {}), ...(l.k === 'gde' ? {fontSize: 150} : {})}} barra={l.k !== 'peq'} />)}
+          {gabe ? vis.map((l, i) => l.k === 'peq'
+            // bloco tipográfico (gabe-linha-editorial): frase em peso fino, número gigante em caixa dourada
+            ? <Frase key={i} s={l.s} t0={l.t} t={t} style={{font: '500 64px/1.3 Montserrat', color: '#fff'}} />
+            : <div key={i} style={{marginTop: 26, display: 'inline-block', padding: '6px 34px 14px', background: DOURADO, transformOrigin: 'left', transform: `scaleX(${ent(t, l.t - 0.1, 0.3)})`}}><Frase s={l.s} t0={l.t} t={t} style={{font: '900 190px/1 Montserrat', color: NAVY, letterSpacing: '-0.03em'}} /></div>)
+          : vis.map((l, i) => <Frase key={i} s={l.s} t0={l.t} t={t} style={{...EST[l.k], ...(l.k === 'peq' ? {font: '600 56px/1.25 Montserrat', textTransform: 'uppercase'} : {}), ...(l.k === 'gde' ? {fontSize: 150} : {})}} barra={l.k !== 'peq'} />)}
         </div>
       </AbsoluteFill>
     );
@@ -116,7 +120,7 @@ const Legenda: React.FC<{p: JPProps; t: number}> = ({p, t}) => {
   }
   return (
     <div style={{position: 'absolute', left: 80, right: 80, top: p.legY, textAlign: 'center', textShadow: sombra}}>
-      {grp.map((w, i) => t >= w[0] - 0.05 && <Palavra key={i} s={(p.natural ? w[2] : w[2].toLowerCase()).replace(/[.,!?]$/, '')} t0={w[0] - 0.05} t={t} style={{font: '600 50px/1.25 Montserrat', color: '#fff'}} />)}
+      {grp.map((w, i) => p.previa && t < w[0] - 0.05 ? <span key={i} style={{display: 'inline-block', marginRight: '0.26em', font: '600 50px/1.25 Montserrat', color: 'rgba(255,255,255,0.35)'}}>{(p.natural ? w[2] : w[2].toLowerCase()).replace(/[.,!?]$/, '')}</span> : t >= w[0] - 0.05 && <Palavra key={i} s={(p.natural ? w[2] : w[2].toLowerCase()).replace(/[.,!?]$/, '')} t0={w[0] - 0.05} t={t} style={{font: '600 50px/1.25 Montserrat', color: '#fff'}} />)}
     </div>
   );
 };
@@ -174,7 +178,7 @@ export const JP: React.FC<JPProps> = (p) => {
         <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: fx[0], background: p.faixaCor || NAVY}} />
         <div style={{position: 'absolute', left: 0, right: 0, top: fx[1], bottom: 0, background: p.faixaCor || NAVY}} />
       </>}
-      {p.blocos.filter((b) => t >= b.de && t < b.ate).map((b) => <BlocoView key={b.de} b={b} t={t} editY={p.editY} legY={p.legY} escala={p.escala} largura={p.largura} />)}
+      {p.blocos.filter((b) => t >= b.de && t < b.ate).map((b) => <BlocoView key={b.de} b={b} t={t} editY={p.editY} legY={p.legY} escala={p.escala} largura={p.largura} gabe={p.previa} />)}
       {(p.fotos || []).filter(([a, d]) => t >= a && t < a + d).map(([a, d, src, cred]) => {
         // foto (b-roll) em janela no alto, sem cobrir o rosto; entra e sai com ease-out
         const k = Math.min(ent(t, a, 0.35), interpolate(t, [a + d - 0.25, a + d], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));

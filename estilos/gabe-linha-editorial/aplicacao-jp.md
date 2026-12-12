@@ -24,3 +24,9 @@ Serve bem para: lista ("3 números que o dono precisa saber"), bastidor, opiniã
 corte só nas pausas e nos erros · troca de camada a cada 3 a 6 s · lista de 3 a 5 itens com contador · legenda branca
 caixa normal · 1 bloco tipográfico no máximo · SFX no máximo 2 ou 3 (clique na entrada do item da lista) · CTA único
 do perfil [CONFIRMAR palavra da semana] · área de segurança de `regras-de-qualidade.md`.
+
+## Feito em 12/12/2026 (conversa JP e Flávio, "800 reais")
+- Conversa sem lista: legenda branca caixa normal com a **palavra seguinte apagada** (`previa`) + 1 bloco tipográfico
+  em tela cheia azul-marinho (frase em peso 500 + número gigante em caixa dourada) na repetição da frase-chave.
+- Conversa: corte só em pausa > 0,9 s (`pausa`), para não comer risada nem resposta.
+- Áudio ruim: transcrever com `large-v3` (o `medium` errou metade das frases).

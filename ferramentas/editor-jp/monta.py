@@ -17,7 +17,7 @@ corte_fim = sp.get('fim')  # corta tudo depois deste tempo do bruto
 # pausas > 0.35 s viram corte, com respiro de 0.15 s depois da palavra
 pular = []
 for a, b in zip(W, W[1:]):
-    if b[0] - a[1] > 0.35: pular.append((a[1] + 0.15, b[0] - 0.08))
+    if b[0] - a[1] > sp.get('pausa', 0.35): pular.append((a[1] + 0.15, b[0] - 0.08))
 if W[0][0] > 0.3: pular.insert(0, (0, W[0][0] - 0.1))
 fim = min(dur0, (corte_fim or W[-1][1]) + 0.6)
 for x in sp.get('pular', []): pular.append(tuple(x))
@@ -75,7 +75,7 @@ if sp.get('zoom') == 1: planos = [[0, 1]]
 p = dict(dur=dur, video=f'jp/{vid}.mp4', words=words, planos=planos, origem=sp['origem'], blocos=blocos,
          legY=sp['legY'], editY=sp['editY'])
 if sp.get('faixa'): p['faixa'] = sp['faixa']
-for k in ('seguirY', 'destaque', 'escala', 'faixaCor', 'zoomBase', 'minusc', 'lateral', 'largura', 'dividida', 'natural'):
+for k in ('seguirY', 'destaque', 'escala', 'faixaCor', 'zoomBase', 'minusc', 'lateral', 'largura', 'dividida', 'natural', 'previa'):
     if sp.get(k): p[k] = sp[k]
 if sp.get('fotos'): p['fotos'] = [[round(words[acha(at)][0] - 0.1, 3), d, src, cred] for at, d, src, cred in sp['fotos']]
 sfx = []
