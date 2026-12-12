@@ -1,7 +1,9 @@
 # gabe-linha-editorial: a linha editorial inteira do @gabeberaldo
 
 Referência: 12 Reels do @gabeberaldo (série "Editando com o Claude", 17/11 a 03/12/2026), enviados pelo Breno em 12/12/2026,
-mais a análise de legendas e conteúdo que ele mandou junto. Complementa `gabe-tela-dividida-1` (1 vídeo só).
+mais a análise de legendas e conteúdo que ele mandou junto. Em 12/12 chegou também o vídeo de soundFX + texto
+(parte 1, 23 s): as 7 combinações são as da parte 1 do pack, já medidas em `sfx-texto/catalogo.md` (interface de linha do
+tempo simulada, texto em cima e o som embaixo, 1 combinação a cada ~3 s). Complementa `gabe-tela-dividida-1` (1 vídeo só).
 Medido aqui com `ferramentas/destrinchar_video.py` a 2 fps. Duração dos 12: 29,6 s a 115,9 s (mediana ~48 s).
 
 ## Tabela curta (Passo 1)
