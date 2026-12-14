@@ -1,0 +1,33 @@
+# Montagem do fluxo de edição
+
+Fase atual: 2 (entrevista) · Atualizado em 14/12/2026
+Retomar com `/fluxo-de-edicao`. Este arquivo é o caderno da montagem.
+
+## Ambiente
+- PC do Breno (onde o fluxo roda de verdade): Windows, Xeon E5-2666 v3, 16 GB, GTX 750 Ti (fraca, não usar GPU), C: sempre cheio, tudo no D:. FFmpeg em D:\Ferramentas\ffmpeg\bin. Node e Python presentes. AV Editor com whisper.cpp local já instalado.
+- Sessão na nuvem: Linux, Python 3.13, FFmpeg 6.1, Node 22, sem GPU. Não vê os arquivos do PC.
+- Instalado nesta montagem: nada ainda.
+
+## Decisões
+- Revisão: CapCut. O CapCut não importa projeto de fora, então o Claude entrega vídeo renderizado (cortes, legenda, câmera, som) e o Breno termina no CapCut.
+- Tipo e formato: pessoa falando para a câmera (JP, Flávio, Breno). Vertical 9:16 principal; horizontal 16:9 para carro e reflexão. Cortes de 7 a 20 s e reels até 90 s. iPhone; taxa de quadros lida de cada arquivo, nunca suposta.
+- Pastas: projeto `D:\Videos\AAAA-MM-DD_Nome\` com `Brutos\` (intocável), `Docs\`, `Renders\` (versões _v01, _v02) e `_CLAUDE\` (trabalho do Claude). Ferramentas em `D:\Ferramentas\edicao\`. Skills, perfil e este caderno no repositório Site-de-jogos (público: nada sensível, nenhum vídeo).
+- Transcrição: (pendente)
+- Notas faladas: (pendente)
+- Animação: (pendente)
+- Câmera: (pendente)
+- Som: (pendente)
+- Revisões: (pendente)
+- Nomes: (pendente)
+
+## Perfil
+- Scale/JP: já existe em `clientes/scale-jp/agente-edicao.md` e nos estilos de `estilos/`. Reaproveitar, não criar outro.
+
+## Fluxo aprovado
+(pendente, fase 4)
+
+## Skills escritas
+- [ ] regras comuns
+
+## Próximo passo
+Decisão 4: transcrição.
