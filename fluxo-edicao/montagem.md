@@ -17,6 +17,7 @@ Retomar com `/fluxo-de-edicao`. Este arquivo é o caderno da montagem.
 - Animação: (pendente)
 - Câmera: (pendente)
 - Som: (pendente)
+- Cortes: entra quase sempre DECUPADO (um vídeo só exportado do CapCut, takes já escolhidos e em ordem). Nesse caso: respeitar seleção e ordem, só acabamento fino (pausas até 0,15 s cortando dentro do silêncio, "éé" e recomeço claros, nunca cortar antes do fim da palavra). Na dúvida não corta e marca. Raramente vem só bruto: aí etapa completa (escolhe takes, segue as notas faladas) e mostra a escolha antes de seguir. Troca de take em corte seco. Roteiro só para reconhecer takes e grafia.
 - Revisões: (pendente)
 - Nomes: (pendente)
 
@@ -30,4 +31,4 @@ Retomar com `/fluxo-de-edicao`. Este arquivo é o caderno da montagem.
 - [ ] regras comuns
 
 ## Próximo passo
-Decisão 6: cortes.
+Decisão 7: animações e legenda.
