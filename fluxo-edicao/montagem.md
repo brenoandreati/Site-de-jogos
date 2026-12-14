@@ -1,6 +1,6 @@
 # Montagem do fluxo de edição
 
-Fase atual: 2 (entrevista) · Atualizado em 14/12/2026
+Fase atual: 4 (plano do fluxo) · Atualizado em 14/12/2026
 Retomar com `/fluxo-de-edicao`. Este arquivo é o caderno da montagem.
 
 ## Ambiente
@@ -19,11 +19,11 @@ Retomar com `/fluxo-de-edicao`. Este arquivo é o caderno da montagem.
 - Câmera: zoom por frase alternando 100% e 108% com aproximação lenta (disfarça o jump cut); ênfase de 108% na frase mais forte, máx. 2 ou 3 por vídeo; nunca acima de 108%, sem shake nem zoom rápido. Sem seguir rosto, exceto horizontal virando vertical (o recorte acompanha o rosto). Com cartão entrando, câmera parada.
 - Som: só o pack de texto do Gabe Beraldo (`estilos/sfx-texto/catalogo.md`; wav no Drive, no PC em D:\Ferramentas\edicao\sons\, nunca no repositório). Usar os 6 "Usar", os 5 "Com cuidado" só no caso indicado, nunca os 4 "Não entra". Máx. 2 ou 3 por vídeo, pico no quadro do texto, -18 a -24 dB sob a fala. Faltou som no pack: fica sem e avisa. Sem música sob a fala; música da cartela final o Breno escolhe no CapCut.
 - Cortes: entra quase sempre DECUPADO (um vídeo só exportado do CapCut, takes já escolhidos e em ordem). Nesse caso: respeitar seleção e ordem, só acabamento fino (pausas até 0,15 s cortando dentro do silêncio, "éé" e recomeço claros, nunca cortar antes do fim da palavra). Na dúvida não corta e marca. Raramente vem só bruto: aí etapa completa (escolhe takes, segue as notas faladas) e mostra a escolha antes de seguir. Troca de take em corte seco. Roteiro só para reconhecer takes e grafia.
-- Revisões: (pendente)
-- Nomes: (pendente)
+- Revisões: no CapCut/assistindo, em 2 momentos: depois dos cortes (vídeo cortado com legenda) e no final (completo). Planos de animação e de som aprovados só pelo chat, em lista curta. Correção pelo chat com o tempo ("0:12, tira o zoom").
+- Nomes: skill mestra `/editar`; etapas com prefixo `ed-` (ex.: `/ed-cortes`).
 
 ## Perfil
-- Scale/JP: já existe em `clientes/scale-jp/agente-edicao.md` e nos estilos de `estilos/`. Reaproveitar, não criar outro.
+- Scale/JP: já existe em `clientes/scale-jp/agente-edicao.md` (documento oficial), `clientes/scale/` e `clientes/jp/` (perfis), e nos estilos analisados de `estilos/` (talis-1, alfredo-1, gabe-*, horizontal-reflexao-1). Fase 3 (referências) considerada feita: o perfil do fluxo aponta para esses arquivos. Referência nova continua entrando pela skill `analisar-estilo`.
 
 ## Fluxo aprovado
 (pendente, fase 4)
@@ -32,4 +32,4 @@ Retomar com `/fluxo-de-edicao`. Este arquivo é o caderno da montagem.
 - [ ] regras comuns
 
 ## Próximo passo
-Decisões 10 (revisões) e 11 (nomes).
+Aprovar o plano do fluxo (fase 4).
