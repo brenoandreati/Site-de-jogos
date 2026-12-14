@@ -17,7 +17,7 @@ Retomar com `/fluxo-de-edicao`. Este arquivo é o caderno da montagem.
 - Animação: Remotion do AV Editor (legenda JP, título com rótulo, cartões azul-marinho, zoom por frase, já com cor e fonte da Scale). Densidade: gancho nos 2 a 3 primeiros s (texto de promessa, contador se houver número real); meio só ênfase, uma camada por frase (palavra grande dourada, pílula ou cartão); fim com cartela de CTA único. Nunca neon, glitch, shake, zoom agressivo, transição giratória.
 - Legenda: queimada no vídeo, palavra por palavra no estilo JP.
 - Câmera: zoom por frase alternando 100% e 108% com aproximação lenta (disfarça o jump cut); ênfase de 108% na frase mais forte, máx. 2 ou 3 por vídeo; nunca acima de 108%, sem shake nem zoom rápido. Sem seguir rosto, exceto horizontal virando vertical (o recorte acompanha o rosto). Com cartão entrando, câmera parada.
-- Som: (pendente)
+- Som: só o pack de texto do Gabe Beraldo (`estilos/sfx-texto/catalogo.md`; wav no Drive, no PC em D:\Ferramentas\edicao\sons\, nunca no repositório). Usar os 6 "Usar", os 5 "Com cuidado" só no caso indicado, nunca os 4 "Não entra". Máx. 2 ou 3 por vídeo, pico no quadro do texto, -18 a -24 dB sob a fala. Faltou som no pack: fica sem e avisa. Sem música sob a fala; música da cartela final o Breno escolhe no CapCut.
 - Cortes: entra quase sempre DECUPADO (um vídeo só exportado do CapCut, takes já escolhidos e em ordem). Nesse caso: respeitar seleção e ordem, só acabamento fino (pausas até 0,15 s cortando dentro do silêncio, "éé" e recomeço claros, nunca cortar antes do fim da palavra). Na dúvida não corta e marca. Raramente vem só bruto: aí etapa completa (escolhe takes, segue as notas faladas) e mostra a escolha antes de seguir. Troca de take em corte seco. Roteiro só para reconhecer takes e grafia.
 - Revisões: (pendente)
 - Nomes: (pendente)
@@ -32,4 +32,4 @@ Retomar com `/fluxo-de-edicao`. Este arquivo é o caderno da montagem.
 - [ ] regras comuns
 
 ## Próximo passo
-Decisão 9: som.
+Decisões 10 (revisões) e 11 (nomes).
