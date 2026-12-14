@@ -1,6 +1,6 @@
 # Montagem do fluxo de edição
 
-Fase atual: 4 (plano do fluxo) · Atualizado em 14/12/2026
+Fase atual: 6 (teste num clipe curto) · Atualizado em 14/12/2026
 Retomar com `/fluxo-de-edicao`. Este arquivo é o caderno da montagem.
 
 ## Ambiente
@@ -25,11 +25,15 @@ Retomar com `/fluxo-de-edicao`. Este arquivo é o caderno da montagem.
 ## Perfil
 - Scale/JP: já existe em `clientes/scale-jp/agente-edicao.md` (documento oficial), `clientes/scale/` e `clientes/jp/` (perfis), e nos estilos analisados de `estilos/` (talis-1, alfredo-1, gabe-*, horizontal-reflexao-1). Fase 3 (referências) considerada feita: o perfil do fluxo aponta para esses arquivos. Referência nova continua entrando pela skill `analisar-estilo`.
 
-## Fluxo aprovado
-(pendente, fase 4)
+## Fluxo aprovado (14/12)
+`/editar` (mestra) → `/ed-preparar` → `/ed-cortes` (revisão 1) → `/ed-animacao` → `/ed-camera` → `/ed-som` → `/ed-final` (revisão 2).
+Etapa de assets removida: prints vêm do Breno e a ed-animacao pergunta o que faltar. A skill `editar-video` continua para plano sem render.
 
-## Skills escritas
-- [ ] regras comuns
+## Skills escritas (`.claude/skills/`)
+- [x] editar/regras-comuns.md (estado em `_CLAUDE\estado.md`, caderno em `fluxo-edicao/aprendizados.md`)
+- [x] editar (mestra)
+- [x] ed-preparar, ed-cortes, ed-animacao, ed-camera, ed-som, ed-final
+- Scripts: nenhum escrito ainda. Cada etapa escreve o que faltar na primeira vez, no PC (`D:\Ferramentas\edicao\scripts\`), reaproveitando o AV Editor.
 
 ## Próximo passo
-Aprovar o plano do fluxo (fase 4).
+Fase 6: testar o fluxo inteiro num vídeo decupado de 1 a 3 min, no PC do Breno.
