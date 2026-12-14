@@ -14,7 +14,8 @@ Retomar com `/fluxo-de-edicao`. Este arquivo é o caderno da montagem.
 - Pastas: projeto `D:\Videos\AAAA-MM-DD_Nome\` com `Brutos\` (intocável), `Docs\`, `Renders\` (versões _v01, _v02) e `_CLAUDE\` (trabalho do Claude). Ferramentas em `D:\Ferramentas\edicao\`. Skills, perfil e este caderno no repositório Site-de-jogos (público: nada sensível, nenhum vídeo).
 - Transcrição: whisper.cpp do AV Editor (local, grátis; large-v3-turbo + DTW + silencedetect, tempo por palavra). Depois de transcrever, procurar trechos com som e sem palavra e retranscrever (take engolido).
 - Notas faladas: "Nota pro Breno" ... "Fim da nota". A etapa preparar acha, a etapa certa executa e o trecho sai do corte. Avisado ao JP e ao Flávio pela aba Roteiros da Central.
-- Animação: (pendente)
+- Animação: Remotion do AV Editor (legenda JP, título com rótulo, cartões azul-marinho, zoom por frase, já com cor e fonte da Scale). Densidade: gancho nos 2 a 3 primeiros s (texto de promessa, contador se houver número real); meio só ênfase, uma camada por frase (palavra grande dourada, pílula ou cartão); fim com cartela de CTA único. Nunca neon, glitch, shake, zoom agressivo, transição giratória.
+- Legenda: queimada no vídeo, palavra por palavra no estilo JP.
 - Câmera: (pendente)
 - Som: (pendente)
 - Cortes: entra quase sempre DECUPADO (um vídeo só exportado do CapCut, takes já escolhidos e em ordem). Nesse caso: respeitar seleção e ordem, só acabamento fino (pausas até 0,15 s cortando dentro do silêncio, "éé" e recomeço claros, nunca cortar antes do fim da palavra). Na dúvida não corta e marca. Raramente vem só bruto: aí etapa completa (escolhe takes, segue as notas faladas) e mostra a escolha antes de seguir. Troca de take em corte seco. Roteiro só para reconhecer takes e grafia.
@@ -31,4 +32,4 @@ Retomar com `/fluxo-de-edicao`. Este arquivo é o caderno da montagem.
 - [ ] regras comuns
 
 ## Próximo passo
-Decisão 7: animações e legenda.
+Decisão 8: câmera.
