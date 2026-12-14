@@ -12,7 +12,7 @@ Retomar com `/fluxo-de-edicao`. Este arquivo é o caderno da montagem.
 - Revisão: CapCut. O CapCut não importa projeto de fora, então o Claude entrega vídeo renderizado (cortes, legenda, câmera, som) e o Breno termina no CapCut.
 - Tipo e formato: pessoa falando para a câmera (JP, Flávio, Breno). Vertical 9:16 principal; horizontal 16:9 para carro e reflexão. Cortes de 7 a 20 s e reels até 90 s. iPhone; taxa de quadros lida de cada arquivo, nunca suposta.
 - Pastas: projeto `D:\Videos\AAAA-MM-DD_Nome\` com `Brutos\` (intocável), `Docs\`, `Renders\` (versões _v01, _v02) e `_CLAUDE\` (trabalho do Claude). Ferramentas em `D:\Ferramentas\edicao\`. Skills, perfil e este caderno no repositório Site-de-jogos (público: nada sensível, nenhum vídeo).
-- Transcrição: (pendente)
+- Transcrição: whisper.cpp do AV Editor (local, grátis; large-v3-turbo + DTW + silencedetect, tempo por palavra). Depois de transcrever, procurar trechos com som e sem palavra e retranscrever (take engolido).
 - Notas faladas: (pendente)
 - Animação: (pendente)
 - Câmera: (pendente)
@@ -30,4 +30,4 @@ Retomar com `/fluxo-de-edicao`. Este arquivo é o caderno da montagem.
 - [ ] regras comuns
 
 ## Próximo passo
-Decisão 4: transcrição.
+Decisão 5: notas faladas.
